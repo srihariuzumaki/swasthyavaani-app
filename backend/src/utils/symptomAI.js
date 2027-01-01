@@ -56,7 +56,8 @@ IMPORTANT: Return ONLY the JSON array, no markdown formatting, no explanations.`
                     parts: [{
                         text: prompt
                     }]
-                }]
+                }],
+                generationConfig: { responseMimeType: 'application/json' }
             })
         });
 
@@ -69,7 +70,7 @@ IMPORTANT: Return ONLY the JSON array, no markdown formatting, no explanations.`
         const data = await response.json();
 
         if (data.candidates && data.candidates[0] && data.candidates[0].content) {
-            let text = data.candidates[0].content.parts[0].text.trim();
+            let text = (data.candidates[0].content.parts || []).filter((part) => !part.thought).map((part) => part.text || '').join('').trim();
 
             // Remove markdown code blocks if present
             if (text.startsWith('```json')) {
@@ -161,7 +162,8 @@ IMPORTANT:
                     parts: [{
                         text: prompt
                     }]
-                }]
+                }],
+                generationConfig: { responseMimeType: 'application/json' }
             })
         });
 
@@ -173,7 +175,7 @@ IMPORTANT:
         const data = await response.json();
 
         if (data.candidates && data.candidates[0] && data.candidates[0].content) {
-            const text = data.candidates[0].content.parts[0].text;
+            const text = (data.candidates[0].content.parts || []).filter((part) => !part.thought).map((part) => part.text || '').join('');
 
             // Extract JSON from response (remove markdown code blocks if present)
             let jsonText = text.trim();

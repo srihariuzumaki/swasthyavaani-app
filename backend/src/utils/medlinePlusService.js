@@ -326,7 +326,7 @@ Important: Give specific information about this medicine. Return ONLY valid JSON
         'Pragma': 'no-cache',
         'Expires': '0'
       },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
     });
 
     // Handle 304 Not Modified by returning null to use fallback
@@ -345,7 +345,7 @@ Important: Give specific information about this medicine. Return ONLY valid JSON
     const data = await response.json();
 
     if (data.candidates && data.candidates[0] && data.candidates[0].content) {
-      const text = data.candidates[0].content.parts[0].text;
+      const text = (data.candidates[0].content.parts || []).filter((part) => !part.thought).map((part) => part.text || '').join('');
       const jsonMatch = text.match(/\{[\s\S]*\}/);
       if (jsonMatch) {
         try {
@@ -538,14 +538,14 @@ export const fetchMedicineTranslation = async (medicineName, language) => {
       method: 'POST',
       signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
     });
 
     if (!response.ok) return null;
 
     const data = await response.json();
     if (data.candidates && data.candidates[0] && data.candidates[0].content) {
-      const text = data.candidates[0].content.parts[0].text;
+      const text = (data.candidates[0].content.parts || []).filter((part) => !part.thought).map((part) => part.text || '').join('');
       const jsonMatch = text.match(/\{[\s\S]*\}/);
       if (jsonMatch) {
         try {
