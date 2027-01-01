@@ -3,6 +3,8 @@
  * https://connect.medlineplus.gov/service
  */
 
+import { KNOWN_BRANDS, correctName } from './medicineNameMatcher.js';
+
 const MEDLINEPLUS_API_BASE = 'https://connect.medlineplus.gov/service';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || 'YOUR_GEMINI_API_KEY';
 // gemini-flash-latest now resolves to a slow reasoning model; use a fast stable model (overridable).
@@ -323,7 +325,9 @@ const fetchFromGemini = async (medicineName) => {
   "precautions": ["precaution1", "precaution2"],
   "category": "category"
 }
-Important: Give specific information about this medicine. Return ONLY valid JSON, no other text.`;
+Important: Give specific information about this medicine. It may be an Indian brand name (e.g. "Dolo 650" is paracetamol 650 mg by Micro Labs); describe the medicine it contains.
+If "${medicineName}" is not the name of any real medicine (for example a placeholder word, a label heading or a company name), return exactly {"notAMedicine": true} instead.
+Return ONLY valid JSON, no other text.`;
 
     const response = await fetchGemini(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
       method: 'POST',
@@ -382,6 +386,7 @@ export const fetchComprehensiveMedicineData = async (medicineName) => {
     // First, try to get from RxNav API (comprehensive universal database - works for ANY medicine)
     let medicineData = await fetchMedicineFromMedlinePlus(medicineName);
     let richData = null;
+    let notAMedicine = false;
 
     // Try Gemini AI for medicine information regardless of RxNav result
     // This ensures we get rich display data (dosage, usage, etc.) even if RxNav found the basic identity
@@ -390,6 +395,11 @@ export const fetchComprehensiveMedicineData = async (medicineName) => {
     } else {
       try {
         richData = await fetchFromGemini(medicineName);
+        if (richData?.notAMedicine) {
+          console.log(`Gemini says "${medicineName}" is not a medicine`);
+          notAMedicine = true;
+          richData = null;
+        }
       } catch (err) {
         console.error('Gemini fetch failed:', err);
       }
@@ -436,7 +446,10 @@ export const fetchComprehensiveMedicineData = async (medicineName) => {
 
     // If not in local database, check brand name mapping
     if (!medicineData) {
-      const genericName = BRAND_TO_GENERIC[medicineName.toLowerCase()];
+      const lower = medicineName.toLowerCase().trim();
+      const fuzzy = correctName(medicineName);
+      const genericName = BRAND_TO_GENERIC[lower] || KNOWN_BRANDS[lower]
+        || (fuzzy && fuzzy.score >= 88 ? fuzzy.generic : null);
       if (genericName) {
         // Try searching with generic name
         medicineData = await fetchMedicineFromMedlinePlus(genericName);
@@ -476,6 +489,9 @@ export const fetchComprehensiveMedicineData = async (medicineName) => {
 
       // Fallback to basic structure if Gemini fails or is missing
       medicineData = createBasicMedicineStructure(medicineName);
+      // Nothing recognised this name: mark it so label scans can try their next candidate.
+      if (!genericName) medicineData.unrecognized = true;
+      if (notAMedicine) medicineData.notAMedicine = true;
       if (genericName) {
         medicineData.genericName = genericName;
         const category = getCategoryFromName(genericName);

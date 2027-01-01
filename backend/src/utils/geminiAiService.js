@@ -123,7 +123,7 @@ Be very accurate with medicine names vs manufacturer names.`;
  * @returns {Promise<{validated: boolean, correctedText: string, confidence: number, suggestions: Array}>}
  */
 export const validateOcrText = async (rawText, scanType = 'label', language = 'en') => {
-    if (!ENABLE_AI_VALIDATION || !rawText || rawText.trim().length === 0) {
+    if (!getGeminiApiKey() || !rawText || rawText.trim().length === 0) {
         return {
             validated: false,
             correctedText: rawText,
@@ -208,7 +208,7 @@ Respond in JSON format:
  * @returns {Promise<{medicineName: string, genericName: string, dosage: object, expiryDate: string, batchNumber: string, manufacturer: string}>}
  */
 export const extractStructuredData = async (text, language = 'en') => {
-    if (!ENABLE_AI_VALIDATION || !text || text.trim().length === 0) {
+    if (!getGeminiApiKey() || !text || text.trim().length === 0) {
         return null;
     }
 
@@ -271,7 +271,7 @@ Return only the JSON object, no additional text.`;
  * @returns {Promise<{scanType: string, confidence: number}>}
  */
 export const detectScanType = async (text, features = {}) => {
-    if (!ENABLE_AI_VALIDATION || !text) {
+    if (!getGeminiApiKey() || !text) {
         return {
             scanType: 'label',
             confidence: 0.5,

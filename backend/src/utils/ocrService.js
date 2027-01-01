@@ -6,6 +6,7 @@
 
 import { extractTextFromImageWithGemini, validateOcrText, extractStructuredData as geminiExtractStructuredData, detectScanType as geminiDetectScanType, isGeminiAvailable } from './geminiAiService.js';
 import { extractAllStructuredData, autoDetectScanType, fuzzyMatchMedicineName } from './structuredDataExtractor.js';
+import { rankCandidates } from './medicineNameMatcher.js';
 import { calculateOverallConfidence, getConfidenceLevel } from './confidenceScorer.js';
 
 const OCR_CONFIDENCE_THRESHOLD = parseFloat(process.env.OCR_CONFIDENCE_THRESHOLD) || 0.7;
@@ -237,7 +238,11 @@ export const extractMedicineInformation = async (imageBase64, scanType = 'auto',
     // Step 6: Merge and prioritize data from different sources
     const mergedData = {
       // Prefer AI-extracted medicine name, fallback to pattern matching
-      medicineName: aiStructuredData?.medicineName || aiValidation?.medicineName || patternData?.medicineName,
+      medicineName: rankCandidates(
+        { brandName: aiStructuredData?.medicineName || aiValidation?.medicineName, genericName: aiStructuredData?.genericName },
+        validatedText,
+        [patternData?.medicineName, ...(patternData?.alternativeNames || [])].filter(Boolean),
+      )[0]?.name || null,
       genericName: aiStructuredData?.genericName || null,
 
       // Dosage information

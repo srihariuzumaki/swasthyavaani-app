@@ -128,51 +128,78 @@ const routes = {
   },
 
   // Port of scanMedicine in backend/src/controllers/medicineController.js, minus the DB write.
+  // Label photos go through labelReader (image clean-up + Gemini Vision + fuzzy name matching);
+  // candidates are then looked up in order until one resolves to a real medicine.
   'POST /medicines/scan': async (body) => {
     const image = str(body.image, 4_000_000, 'image');
     const language = lang(body.language);
-    let extractedInfo = null;
-    let name = typeof body.medicineName === 'string' ? body.medicineName.trim().slice(0, 100) : '';
+    const typed = typeof body.medicineName === 'string' ? body.medicineName.trim().slice(0, 100) : '';
 
-    if (!name) {
+    let label = null;
+    let candidates = typed ? [{ name: typed, source: 'typed', score: 100 }] : [];
+
+    if (!typed) {
       if (!hasGemini()) {
         return { status: 'error', code: 'OCR_UNAVAILABLE', message: 'Label reading is not configured on the server.' };
       }
-      const { extractMedicineInformation } = await import('../backend/src/utils/ocrService.js');
+      const { readMedicineLabel } = await import('../backend/src/utils/labelReader.js');
       try {
-        extractedInfo = await extractMedicineInformation(image, body.scanType || 'auto', language);
+        label = await readMedicineLabel(image);
       } catch (err) {
-        throw new HttpError(400, `Failed to process image: ${err.message}. Please enter the medicine name manually or try again with a clearer image.`);
+        console.error('Label reading failed:', err.message);
+        throw new HttpError(502, 'Could not read the label right now. Please try again, or type the medicine name.');
       }
-      if (!extractedInfo?.medicineName) {
-        throw new HttpError(400, 'Could not identify medicine from image. Please enter the medicine name manually or provide a clearer image.');
+      candidates = label.candidates;
+      if (!candidates.length) {
+        throw new HttpError(422, 'Could not find a medicine name on this photo. Try again with the name facing the camera in good light, or type the name.');
       }
-      name = extractedInfo.medicineName;
     }
 
-    const data = await fetchComprehensiveMedicineData(name);
-    if (!data || !data.name) {
-      throw new HttpError(404, `Could not find medicine information for "${name}". Please try entering the medicine name manually.`);
+    const { looksLikeNonMedicine } = await import('../backend/src/utils/medicineNameMatcher.js');
+    let data = null;
+    let chosen = null;
+    const tried = [];
+    for (const candidate of candidates.slice(0, 4)) {
+      tried.push(candidate.name);
+      try {
+        const found = await fetchComprehensiveMedicineData(candidate.name);
+        if (found && found.name && !looksLikeNonMedicine(found)) {
+          data = found;
+          chosen = candidate;
+          break;
+        }
+      } catch (err) {
+        console.error(`Lookup failed for "${candidate.name}":`, err.message);
+      }
     }
+    if (!data) {
+      throw new HttpError(404, `Read "${tried[0]}" from the label but could not find that medicine. Please check the name and type it in.`);
+    }
+
     const record = toMedicineRecord(data);
     const result = {
       medicine: record,
       localized: await localize(record, language),
       source: 'comprehensive_api',
-      confidence: 0.95,
-      extractedName: name,
+      confidence: label ? Math.min(0.99, (label.fields.confidence || 0.6) * (chosen.score / 100) + 0.1) : 0.95,
+      extractedName: chosen.name,
     };
-    if (extractedInfo) {
+    if (label) {
       result.structuredData = {
-        scanType: extractedInfo.scanType,
-        dosage: extractedInfo.dosage,
-        expiryDate: extractedInfo.expiryDate,
-        batchNumber: extractedInfo.batchNumber,
-        manufacturer: extractedInfo.manufacturer,
-        ocrEngine: extractedInfo.ocrEngine,
-        ocrConfidence: extractedInfo.ocrConfidence,
-        aiValidated: extractedInfo.aiValidated,
-        aiConfidence: extractedInfo.aiConfidence,
+        scanType: 'label',
+        brandName: label.fields.brandName || null,
+        genericName: label.fields.genericName || null,
+        dosage: label.fields.strength || null,
+        expiryDate: label.fields.expiryDate,
+        batchNumber: label.fields.batchNumber,
+        manufacturer: label.fields.manufacturer,
+        ocrEngine: 'gemini-vision',
+        imageVariants: label.variants,
+        matchedBy: chosen.source,
+        candidates: candidates.slice(0, 5).map((c) => c.name),
+        ocrConfidence: label.fields.confidence,
+        aiValidated: true,
+        aiConfidence: label.fields.confidence,
       };
     }
     return { status: 'success', data: result };
