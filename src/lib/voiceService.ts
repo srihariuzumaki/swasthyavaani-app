@@ -4,6 +4,7 @@
 import { Capacitor } from "@capacitor/core";
 import { VoiceRecorder } from "capacitor-voice-recorder";
 import { WEB_DEMO, WEB_API_BASE } from "@/demo/mode";
+import { toast } from "sonner";
 
 const apiBase = () =>
   WEB_DEMO ? WEB_API_BASE : import.meta.env.VITE_API_URL || 'https://swasthyavaani-app.vercel.app/api';
@@ -156,8 +157,9 @@ class VoiceService {
       }
 
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      // Safari/iOS can't record WebM, so use the first format the browser supports.
-      const mimeType = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4']
+      // First format the browser can record. Ogg (Firefox) suits the Gemini
+      // transcription backup; Chrome records WebM; Safari/iOS needs MP4.
+      const mimeType = ['audio/ogg;codecs=opus', 'audio/webm;codecs=opus', 'audio/webm', 'audio/mp4']
         .find((type) => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(type));
       this.mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
       this.audioChunks = [];
@@ -328,6 +330,20 @@ class VoiceService {
         };
         
         utterance.lang = browserLangMap[language] || 'en-IN';
+        // Pick an installed voice for this language; browsers otherwise read
+        // Indic text with an English voice or stay silent.
+        const voices = window.speechSynthesis.getVoices();
+        const base = utterance.lang.split('-')[0];
+        const voice =
+          voices.find((v) => v.lang?.toLowerCase() === utterance.lang.toLowerCase()) ||
+          voices.find((v) => v.lang?.toLowerCase().startsWith(base));
+        if (voice) {
+          utterance.voice = voice;
+        } else if (voices.length > 0 && base !== 'en') {
+          toast.error('Read-aloud is unavailable right now, and this browser has no voice installed for this language.');
+          resolve();
+          return;
+        }
         utterance.rate = 0.9;
         utterance.pitch = 1;
 

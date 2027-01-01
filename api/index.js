@@ -228,7 +228,7 @@ export default async function handler(req, res) {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
     const result = await route(body, Object.fromEntries(url.searchParams));
     if (result && result.audio instanceof Buffer) {
-      res.setHeader('Content-Type', 'audio/mpeg');
+      res.setHeader('Content-Type', result.contentType || 'audio/mpeg');
       res.status(200).send(result.audio);
       return;
     }
