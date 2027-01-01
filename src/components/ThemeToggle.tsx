@@ -11,6 +11,7 @@ const ThemeToggle = () => {
       size="icon"
       onClick={toggleTheme}
       className="rounded-full"
+      aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
     >
       {theme === "light" ? (
         <Moon className="w-5 h-5" />

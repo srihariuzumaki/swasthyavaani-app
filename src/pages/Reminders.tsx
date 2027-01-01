@@ -1,11 +1,23 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Plus, Clock, Pill, Trash2, Check, Loader2 } from "lucide-react";
+import { Plus, Trash2, Check } from "lucide-react";
+import PageHeader from "@/components/layout/PageHeader";
+import { formatInstruction } from "@/components/home/DayLeaf";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 import api from "@/lib/api";
+import { localDateKey, recordDateKey } from "@/lib/dates";
 import AddReminderDialog from "@/components/reminders/AddReminderDialog";
 
 interface Reminder {
@@ -92,7 +104,7 @@ const Reminders = () => {
 
   const markAsTaken = async (reminder: Reminder, time: string) => {
     try {
-      const today = new Date().toISOString().split('T')[0];
+      const today = localDateKey();
       const response = await api.post(`/reminders/${reminder._id}/complete`, {
         date: today,
         time: time
@@ -111,9 +123,9 @@ const Reminders = () => {
 
 
   const isTakenToday = (reminder: Reminder, time: string) => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDateKey();
     return reminder.completedDoses?.some(d =>
-      new Date(d.date).toISOString().split('T')[0] === today && d.time === time
+      recordDateKey(d.date) === today && d.time === time
     );
   };
 
@@ -141,168 +153,180 @@ const Reminders = () => {
   const activeDoses = todayDoses.filter(d => !d.taken);
   const completedDoses = todayDoses.filter(d => d.taken);
 
+  const minutesNow = new Date().getHours() * 60 + new Date().getMinutes();
+  const isMissed = (time: string) => {
+    const [h, m] = time.split(":").map(Number);
+    return h * 60 + (m || 0) < minutesNow - 30;
+  };
+  const isSnoozed = (r: Reminder) => !!r.snoozedUntil && new Date(r.snoozedUntil) > new Date();
+  const activeReminders = reminders.filter((r) => r.isActive);
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-muted pb-20">
-      {/* Header */}
-      <div className="bg-gradient-to-br from-accent via-primary to-secondary p-6 pt-8 rounded-b-3xl shadow-[var(--shadow-medical)]">
-        <h1 className="text-2xl font-bold text-white mb-2">{t("reminders.title", { defaultValue: "Medication Reminders" })}</h1>
-        <p className="text-white/90">{t("reminders.subtitle", { defaultValue: "Never miss your dose again" })}</p>
-      </div>
+    <main className="pb-nav">
+      <PageHeader
+        title={t("reminders.title", { defaultValue: "Medication Reminders" })}
+        subtitle={t("reminders.subtitle", { defaultValue: "Never miss your dose again" })}
+      >
+        <Button onClick={() => setShowAddDialog(true)} size="lg" className="mt-4 w-full">
+          <Plus aria-hidden="true" />
+          {t("reminders.addNewReminder", { defaultValue: "Add New Reminder" })}
+        </Button>
+      </PageHeader>
 
-      <div className="px-4 mt-6">
-        {/* Add Button & Test Button */}
-        <div className="flex gap-2 mb-6">
-          <Button
-            onClick={() => setShowAddDialog(true)}
-            size="lg"
-            className="flex-1 bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity shadow-[var(--shadow-medical)]"
-          >
-            <Plus className="w-5 h-5 mr-2" />
-            {t("reminders.addNewReminder", { defaultValue: "Add New Reminder" })}
-          </Button>
-
+      {loading ? (
+        <div className="space-y-3 px-5 py-6" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="h-14 animate-pulse rounded-xl bg-muted" />
+          ))}
         </div>
-
-        {loading ? (
-          <div className="flex justify-center py-8">
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          </div>
-        ) : (
-          <>
-            {/* Active Reminders */}
-            <div className="mb-6">
-              <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                <Clock className="w-5 h-5 text-primary" />
+      ) : (
+        <>
+          <section aria-labelledby="due-heading" className="px-5 pt-6">
+            <div className="flex items-baseline justify-between">
+              <h2 id="due-heading" className="text-[1.25rem] font-bold">
                 {t("reminders.todaysReminders", { defaultValue: "Today's Reminders" })}
               </h2>
-
-              {activeDoses.length === 0 ? (
-                <Card className="p-8 text-center">
-                  <p className="text-muted-foreground">{t("reminders.noActiveReminders", { defaultValue: "No active reminders" })}</p>
-                </Card>
-              ) : (
-                <div className="space-y-3">
-                  {activeDoses.map((dose, index) => (
-                    <Card
-                      key={`${dose.reminder._id}-${dose.time}-${index}`}
-                      className="p-4 animate-fade-in hover:shadow-[var(--shadow-card)] transition-shadow"
-                    >
-                      <div className="flex items-start gap-3">
-                        <Button
-                          size="icon"
-                          variant="outline"
-                          onClick={() => markAsTaken(dose.reminder, dose.time)}
-                          className="rounded-full border-primary/30 hover:bg-primary hover:text-white shrink-0"
-                        >
-                          <Check className="w-4 h-4" />
-                        </Button>
-
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-1">
-                            <Pill className="w-4 h-4 text-primary shrink-0" />
-                            <h3 className="font-semibold truncate">{dose.reminder.medicineName}</h3>
-                          </div>
-                          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <Clock className="w-3 h-3" />
-                            <span>{dose.time}</span>
-                            <Badge variant="secondary" className="ml-2 text-xs">
-                              {dose.reminder.dosage}
-                            </Badge>
-                            {dose.reminder.instruction !== 'none' && (
-                              <Badge variant="outline" className="text-xs">
-                                {dose.reminder.instruction.replace('_', ' ')}
-                              </Badge>
-                            )}
-                            {dose.reminder.snoozedUntil && new Date(dose.reminder.snoozedUntil) > new Date() && (
-                              <div className="flex items-center gap-1 mt-2 text-xs">
-                                <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white">
-                                  ⏰ Snoozed
-                                </Badge>
-                                <span className="text-muted-foreground">
-                                  Next: {new Date(dose.reminder.snoozedUntil).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                                </span>
-                                <span className="text-xs text-muted-foreground">
-                                  (Original: {dose.time})
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          onClick={() => deleteReminder(dose.reminder._id)}
-                          className="shrink-0 text-destructive hover:text-destructive hover:bg-destructive/10"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </Card>
-                  ))}
-                </div>
+              {todayDoses.length > 0 && (
+                <span className="text-[0.95rem] font-semibold text-muted-foreground">
+                  {t("home.dosesTaken", { taken: completedDoses.length, total: todayDoses.length, defaultValue: "{{taken}} of {{total}} taken" })}
+                </span>
               )}
             </div>
 
-            {/* Completed Reminders */}
-            {completedDoses.length > 0 && (
-              <div>
-                <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                  <Check className="w-5 h-5 text-accent" />
-                  {t("reminders.completedToday", { defaultValue: "Completed Today" })}
-                </h2>
-
-                <div className="space-y-3">
-                  {completedDoses.map((dose, index) => (
-                    <Card
+            {activeDoses.length === 0 ? (
+              <p className="mt-3 rounded-xl border border-dashed border-input px-4 py-6 text-center text-[1rem] text-muted-foreground">
+                {todayDoses.length > 0
+                  ? t("reminders.allDone", { defaultValue: "All of today's doses are taken." })
+                  : t("reminders.noActiveReminders", { defaultValue: "No active reminders" })}
+              </p>
+            ) : (
+              <ol className="mt-2">
+                {activeDoses.map((dose, index) => {
+                  const missed = isMissed(dose.time);
+                  const isNext = !missed && activeDoses.findIndex((d) => !isMissed(d.time)) === index;
+                  const detail = [dose.reminder.dosage, formatInstruction(dose.reminder.instruction)].filter(Boolean).join(" · ");
+                  return (
+                    <li
                       key={`${dose.reminder._id}-${dose.time}-${index}`}
-                      className="p-4 opacity-60 animate-fade-in"
+                      className="grid grid-cols-[1.25rem_3.25rem_1fr_auto] items-center gap-x-3 border-b border-border py-3"
                     >
-                      <div className="flex items-start gap-3">
-                        <Button
-                          size="icon"
-                          variant="outline"
-                          disabled
-                          className="rounded-full bg-accent text-white border-accent shrink-0"
-                        >
-                          <Check className="w-4 h-4" />
-                        </Button>
-
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-1">
-                            <Pill className="w-4 h-4 shrink-0" />
-                            <h3 className="font-medium line-through truncate">{dose.reminder.medicineName}</h3>
-                          </div>
-                          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <Clock className="w-3 h-3" />
-                            <span>{dose.time}</span>
-                          </div>
-                        </div>
-
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          onClick={() => deleteReminder(dose.reminder._id)}
-                          className="shrink-0 text-destructive hover:text-destructive hover:bg-destructive/10"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </Card>
-                  ))}
-                </div>
-              </div>
+                      <span className="flex h-7 items-center self-start" aria-hidden="true">
+                        <span className={missed ? "mark-missed" : isNext ? "mark-next" : "mark-upcoming"} />
+                      </span>
+                      <span className="self-start text-[1.125rem] font-bold leading-7 tabular-nums">{dose.time}</span>
+                      <span className="min-w-0">
+                        <span className={`block text-[1.0625rem] font-semibold leading-snug [overflow-wrap:anywhere] ${missed ? "line-through decoration-primary decoration-2" : ""}`}>
+                          {dose.reminder.medicineName}
+                        </span>
+                        {detail && <span className="block truncate text-[0.875rem] text-muted-foreground">{detail}</span>}
+                        {missed && <span className="block text-[0.875rem] font-bold text-primary">{t("dose.missed", { defaultValue: "Missed" })}</span>}
+                        {isSnoozed(dose.reminder) && (
+                          <span className="mt-0.5 block text-[0.875rem] font-semibold text-foreground">
+                            {t("reminders.snoozedUntil", {
+                              time: new Date(dose.reminder.snoozedUntil!).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+                              defaultValue: "Snoozed until {{time}}",
+                            })}
+                          </span>
+                        )}
+                      </span>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => markAsTaken(dose.reminder, dose.time)}
+                        aria-label={t("dose.markTakenFor", { name: dose.reminder.medicineName, time: dose.time, defaultValue: "Mark {{name}} at {{time}} as taken" })}
+                        className="h-11"
+                      >
+                        <Check aria-hidden="true" />
+                        {t("dose.take", { defaultValue: "Take" })}
+                      </Button>
+                    </li>
+                  );
+                })}
+              </ol>
             )}
-          </>
-        )}
-      </div>
 
-      <AddReminderDialog
-        open={showAddDialog}
-        onOpenChange={setShowAddDialog}
-        onSuccess={fetchReminders}
-      />
-    </div>
+            {completedDoses.length > 0 && (
+              <>
+                <h3 className="mt-6 text-[1rem] font-bold text-muted-foreground">
+                  {t("reminders.completedToday", { defaultValue: "Completed Today" })}
+                </h3>
+                <ol className="mt-1">
+                  {completedDoses.map((dose, index) => (
+                    <li
+                      key={`${dose.reminder._id}-${dose.time}-${index}`}
+                      className="grid grid-cols-[1.25rem_3.25rem_1fr_auto] items-center gap-x-3 border-b border-border py-2.5 text-muted-foreground"
+                    >
+                      <span className="mark-taken" aria-hidden="true" />
+                      <span className="text-[1.0625rem] font-bold tabular-nums">{dose.time}</span>
+                      <span className="truncate text-[1.0625rem] font-semibold">{dose.reminder.medicineName}</span>
+                      <span className="text-[0.875rem] font-bold text-accent">{t("dose.taken", { defaultValue: "Taken" })}</span>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+          </section>
+
+          {activeReminders.length > 0 && (
+            <section aria-labelledby="manage-heading" className="px-5 pt-9">
+              <h2 id="manage-heading" className="text-[1.25rem] font-bold">
+                {t("reminders.allReminders", { defaultValue: "All reminders" })}
+              </h2>
+              <ul className="mt-3 space-y-2.5">
+                {activeReminders.map((r) => (
+                  <li key={r._id} className="sheet flex items-center gap-4 px-4 py-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[1.0625rem] font-bold">{r.medicineName}</p>
+                      <p className="text-[0.9rem] text-muted-foreground">
+                        {[r.dosage, r.frequency?.replace(/_/g, " ")].filter(Boolean).join(" · ")}
+                      </p>
+                      <p className="mt-1 flex flex-wrap gap-1.5">
+                        {r.times.map((time) => (
+                          <span key={time} className="rounded-md bg-muted px-2 py-0.5 text-[0.875rem] font-bold tabular-nums">
+                            {time}
+                          </span>
+                        ))}
+                      </p>
+                    </div>
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="ml-2 shrink-0 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                          aria-label={t("reminders.deleteFor", { name: r.medicineName, defaultValue: "Delete reminder for {{name}}" })}
+                        >
+                          <Trash2 aria-hidden="true" />
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>{t("reminders.deleteTitle", { name: r.medicineName, defaultValue: "Delete {{name}}?" })}</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            {t("reminders.deleteBody", { defaultValue: "You will stop getting reminders for this medicine." })}
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>{t("common.cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
+                          <AlertDialogAction
+                            onClick={() => deleteReminder(r._id)}
+                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                          >
+                            {t("common.delete", { defaultValue: "Delete" })}
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
+      )}
+
+      <AddReminderDialog open={showAddDialog} onOpenChange={setShowAddDialog} onSuccess={fetchReminders} />
+    </main>
   );
 };
 

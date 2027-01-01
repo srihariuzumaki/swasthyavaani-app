@@ -131,7 +131,7 @@ const AddReminderDialog = ({ open, onOpenChange, onSuccess }: AddReminderDialogP
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-[425px] max-h-[90vh] overflow-y-auto">
+            <DialogContent >
                 <DialogHeader>
                     <DialogTitle>{t("reminders.addNewReminder", { defaultValue: "Add New Reminder" })}</DialogTitle>
                 </DialogHeader>
@@ -215,19 +215,18 @@ const AddReminderDialog = ({ open, onOpenChange, onSuccess }: AddReminderDialogP
                     <div className="grid gap-2">
                         <Label className="flex justify-between items-center">
                             {t("reminders.times", { defaultValue: "Times" })}
-                            <Button variant="ghost" size="sm" onClick={addTimeSlot} className="h-6 px-2">
+                            <Button variant="ghost" size="sm" onClick={addTimeSlot} className="h-9 px-3">
                                 <Plus className="h-3 w-3 mr-1" /> Add
                             </Button>
                         </Label>
                         {formData.times.map((time, index) => (
                             <div key={index} className="flex gap-2 items-center">
                                 <div className="relative flex-1">
-                                    <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                                     <Input
                                         type="time"
                                         value={time}
                                         onChange={(e) => updateTimeSlot(index, e.target.value)}
-                                        className="pl-9"
+                                        aria-label={`Time ${index + 1}`}
                                     />
                                 </div>
                                 {formData.times.length > 1 && (

@@ -1,5 +1,8 @@
 // Direct API call to avoid SDK issues
-const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent';
+// gemini-flash-latest now resolves to a slow reasoning model; use a fast stable model (overridable).
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+const GEMINI_TIMEOUT_MS = 20000;
 
 const getGeminiApiKey = () => process.env.GEMINI_API_KEY;
 
@@ -44,6 +47,7 @@ IMPORTANT: Return ONLY the JSON array, no markdown formatting, no explanations.`
 
         const response = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
             method: 'POST',
+            signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
             headers: {
                 'Content-Type': 'application/json'
             },
@@ -148,6 +152,7 @@ IMPORTANT:
 
         const response = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
             method: 'POST',
+            signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
             headers: {
                 'Content-Type': 'application/json'
             },

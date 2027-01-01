@@ -20,7 +20,7 @@
     "frequency": "every 4-6 hours"
    },
    "pediatric": {
-    "min": "10-15mg/kg",
+    "min": "10mg/kg",
     "max": "15mg/kg",
     "unit": "mg",
     "frequency": "every 4-6 hours"

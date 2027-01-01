@@ -23,7 +23,9 @@
     "languageChangeError": "Failed to change language",
     "loggedOut": "Logged out successfully!",
     "editComingSoon": "Edit coming soon!",
-    "notSet": "Not set"
+    "notSet": "Not set",
+    "listen": "Listen",
+    "stop": "Stop"
   },
   "home": {
     "greeting": "Hello, {{name}}!",
@@ -39,7 +41,20 @@
     "symptomChecker": "Symptom Checker",
     "symptomAnalyzer": "Custom symptom analyzer",
     "myMedicines": "My Medicines",
-    "trackHealth": "Track Health"
+    "trackHealth": "Track Health",
+    "todayDoses": "Today's doses",
+    "dosesTaken": "{{taken}} of {{total}} taken",
+    "noDosesToday": "No doses planned for today.",
+    "addReminder": "Add a reminder",
+    "allReminders": "All reminders",
+    "inMinutes": "in {{count}} min",
+    "inHours": "in {{count}} h",
+    "scanStrip": "Scan a strip",
+    "scanStripDesc": "Read the label with your camera",
+    "checkSymptoms": "Check symptoms",
+    "checkSymptomsDesc": "Fever, cough, pain and more",
+    "searchByVoice": "Search by voice",
+    "stopListening": "Stop listening"
   },
   "medicine": {
     "details": "Medicine Details",
@@ -126,7 +141,9 @@
     "slide4Title": "Never Miss a Dose",
     "slide4Desc": "Set smart reminders for your medications and track your health journey",
     "slide5Title": "Your Health, Secured",
-    "slide5Desc": "All your health data is encrypted and stored securely on your device"
+    "slide5Desc": "All your health data is encrypted and stored securely on your device",
+    "allReminders": "All reminders",
+    "allDone": "All of today's doses are taken."
   },
   "navigation": {
     "home": "Home",
@@ -213,5 +230,10 @@
     "mr": "मराठी (Marathi)",
     "gu": "ગુજરાતી (Gujarati)",
     "kn": "ಕನ್ನಡ (Kannada)"
+  },
+  "dose": {
+    "taken": "Taken",
+    "missed": "Missed",
+    "take": "Take"
   }
 }

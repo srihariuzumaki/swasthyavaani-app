@@ -1,49 +1,50 @@
-import { Link, useLocation } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Home, Activity, Bell, User, HelpCircle } from "lucide-react";
+import { CalendarDays, Stethoscope, BellRing, UserRound, LifeBuoy } from "lucide-react";
 
 const BottomNav = () => {
   const { t } = useTranslation();
-  const location = useLocation();
 
   const navItems = [
-    { icon: Home, label: t("navigation.home", { defaultValue: "Home" }), path: "/home" },
-    { icon: Activity, label: t("navigation.symptoms", { defaultValue: "Symptoms" }), path: "/symptoms" },
-    { icon: Bell, label: t("navigation.reminders", { defaultValue: "Reminders" }), path: "/reminders" },
-    { icon: User, label: t("navigation.profile", { defaultValue: "Profile" }), path: "/profile" },
-    { icon: HelpCircle, label: t("navigation.help", { defaultValue: "Help" }), path: "/help" },
+    { icon: CalendarDays, label: t("navigation.home", { defaultValue: "Home" }), path: "/home" },
+    { icon: Stethoscope, label: t("navigation.symptoms", { defaultValue: "Symptoms" }), path: "/symptoms" },
+    { icon: BellRing, label: t("navigation.reminders", { defaultValue: "Reminders" }), path: "/reminders" },
+    { icon: UserRound, label: t("navigation.profile", { defaultValue: "Profile" }), path: "/profile" },
+    { icon: LifeBuoy, label: t("navigation.help", { defaultValue: "Help" }), path: "/help" },
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border shadow-lg z-50">
-      <div className="flex justify-around items-center h-16 max-w-lg mx-auto">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = location.pathname === item.path;
-
-          return (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors ${
-                isActive
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
+    <nav
+      aria-label="Main"
+      className="fixed bottom-0 left-1/2 z-50 w-full max-w-[440px] -translate-x-1/2 bg-shell pb-[env(safe-area-inset-bottom)]"
+    >
+      <ul className="flex h-[4.5rem] items-stretch">
+        {navItems.map(({ icon: Icon, label, path }) => (
+          <li key={path} className="flex-1">
+            <NavLink
+              to={path}
+              className={({ isActive }) =>
+                `group relative flex h-full flex-col items-center justify-center gap-1 text-[0.75rem] font-semibold transition-colors ${
+                  isActive ? "text-shell-active" : "text-shell-foreground hover:text-primary-foreground"
+                }`
+              }
             >
-              <Icon 
-                className={`w-5 h-5 transition-transform ${
-                  isActive ? "scale-110" : ""
-                }`} 
-              />
-              <span className="text-xs font-medium">{item.label}</span>
-              {isActive && (
-                <div className="absolute bottom-0 w-12 h-1 bg-gradient-to-r from-primary to-secondary rounded-t-full" />
+              {({ isActive }) => (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-0 h-[3px] w-10 rounded-b-full bg-shell-active transition-transform duration-300 ${
+                      isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                  <Icon className="h-[1.4rem] w-[1.4rem]" strokeWidth={isActive ? 2.4 : 1.9} aria-hidden="true" />
+                  <span className="max-w-full truncate px-1">{label}</span>
+                </>
               )}
-            </Link>
-          );
-        })}
-      </div>
+            </NavLink>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 };

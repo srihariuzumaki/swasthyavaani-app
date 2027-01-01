@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Card } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
-import { User, Bell, Globe, Moon, Type, Contrast, ChevronRight } from "lucide-react";
+import { Bell, Globe, Moon, Type, Contrast, ChevronRight, Pencil, LogOut, Leaf } from "lucide-react";
+import PageHeader from "@/components/layout/PageHeader";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -63,200 +63,129 @@ const Profile = () => {
     navigate("/login");
   };
 
+  const Row = ({
+    icon: Icon,
+    title,
+    hint,
+    checked,
+    onChange,
+    id,
+  }: {
+    icon: typeof Bell;
+    title: string;
+    hint: string;
+    checked: boolean;
+    onChange: () => void;
+    id: string;
+  }) => (
+    <li className="flex min-h-[4.25rem] items-center gap-4 border-b border-border py-3 last:border-b-0">
+      <Icon className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+      <label htmlFor={id} className="min-w-0 flex-1 cursor-pointer">
+        <span className="block text-[1.0625rem] font-semibold">{title}</span>
+        <span className="block text-[0.9rem] text-muted-foreground">{hint}</span>
+      </label>
+      <Switch id={id} checked={checked} onCheckedChange={onChange} />
+    </li>
+  );
+
+  const initials = (user?.name || "G").trim().charAt(0).toUpperCase();
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-muted pb-20">
-      {/* Header */}
-      <div className="bg-gradient-to-br from-primary via-accent to-secondary p-6 pt-8 rounded-b-3xl shadow-[var(--shadow-medical)]">
-        <div className="flex flex-col items-center">
-          <div className="w-24 h-24 rounded-full bg-white/20 backdrop-blur flex items-center justify-center mb-4">
-            <User className="w-12 h-12 text-white" />
+    <main className="pb-nav">
+      <PageHeader title={t("profile.title", { defaultValue: "Profile" })} subtitle={t("profile.managePreferences", { defaultValue: "Manage your preferences" })}>
+        <div className="mt-5 flex items-center gap-4">
+          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-foreground text-[1.8rem] font-extrabold text-background" aria-hidden="true">
+            {initials}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-[1.3rem] font-bold leading-tight">{user?.name || "Not set"}</p>
+            {user?.phone && <p className="text-[1rem] tabular-nums text-muted-foreground">{user.phone}</p>}
+            {user?.email && <p className="truncate text-[1rem] text-muted-foreground">{user.email}</p>}
           </div>
-          <h1 className="text-2xl font-bold text-white mb-1">{user?.name || t("profile.title", { defaultValue: "Profile" })}</h1>
-          <p className="text-white/90">{t("profile.managePreferences", { defaultValue: "Manage your preferences" })}</p>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="ml-auto"
+            aria-label={t("common.editProfile", { defaultValue: "Edit profile" })}
+            onClick={() => toast.info(t("common.editComingSoon", { defaultValue: "Edit profile coming soon!" }))}
+          >
+            <Pencil aria-hidden="true" />
+          </Button>
+        </div>
+      </PageHeader>
+
+      <div className="space-y-8 px-5 pt-6">
+        <section aria-labelledby="lang-heading">
+          <h2 id="lang-heading" className="text-[1.25rem] font-bold">
+            {t("profile.language", { defaultValue: "Language" })}
+          </h2>
+          <button
+            type="button"
+            onClick={() => setShowLanguageSelector(true)}
+            className="sheet mt-3 flex w-full items-center gap-4 px-4 py-3 text-left hover:border-foreground/50"
+          >
+            <Globe className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+            <span className="min-w-0 flex-1">
+              <span lang={currentLanguage.code} className="block text-[1.2rem] font-bold">
+                {currentLanguage.nativeName}
+              </span>
+              <span className="block text-[0.9rem] text-muted-foreground">
+                {t("profile.supports", { defaultValue: "Supports: Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada" })}
+              </span>
+            </span>
+            <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+          </button>
+        </section>
+
+        <section aria-labelledby="a11y-heading">
+          <h2 id="a11y-heading" className="text-[1.25rem] font-bold">
+            {t("profile.accessibility", { defaultValue: "Accessibility Settings" })}
+          </h2>
+          <ul className="mt-1">
+            <Row id="pref-dark" icon={Moon} title={t("profile.darkMode", { defaultValue: "Dark Mode" })} hint={t("profile.easierOnEyes", { defaultValue: "Easier on the eyes" })} checked={theme === "dark"} onChange={toggleTheme} />
+            <Row id="pref-large" icon={Type} title={t("profile.largeText", { defaultValue: "Large Text" })} hint={t("profile.increaseFontSize", { defaultValue: "Increase font size" })} checked={prefs.largeText} onChange={() => handleToggle("largeText")} />
+            <Row id="pref-contrast" icon={Contrast} title={t("profile.highContrast", { defaultValue: "High Contrast" })} hint={t("profile.betterVisibility", { defaultValue: "Better visibility" })} checked={prefs.highContrast} onChange={() => handleToggle("highContrast")} />
+          </ul>
+        </section>
+
+        <section aria-labelledby="notify-heading">
+          <h2 id="notify-heading" className="text-[1.25rem] font-bold">
+            {t("profile.notifications", { defaultValue: "Notifications" })}
+          </h2>
+          <ul className="mt-1">
+            <Row id="pref-reminders" icon={Bell} title={t("profile.medicationReminders", { defaultValue: "Medication Reminders" })} hint={t("profile.getNotified", { defaultValue: "Get notified for your doses" })} checked={prefs.medicationReminders} onChange={() => handleToggle("medicationReminders")} />
+            <Row id="pref-tips" icon={Leaf} title={t("profile.healthTips", { defaultValue: "Health Tips" })} hint={t("profile.dailyAdvice", { defaultValue: "Daily wellness advice" })} checked={prefs.healthTips} onChange={() => handleToggle("healthTips")} />
+          </ul>
+        </section>
+
+        <div className="border-t border-border pt-8">
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="ghost" className="w-full text-destructive hover:bg-destructive/10 hover:text-destructive">
+                <LogOut aria-hidden="true" />
+                {t("common.logOut", { defaultValue: "Log Out" })}
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>{t("common.logOut", { defaultValue: "Log Out" })}</AlertDialogTitle>
+                <AlertDialogDescription>
+                  {t("common.logOutConfirm", { defaultValue: "Are you sure you want to log out of your account?" })}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>{t("common.cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
+                <AlertDialogAction onClick={handleLogout} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                  {t("common.logOut", { defaultValue: "Log Out" })}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       </div>
 
-      <div className="px-4 mt-6 space-y-6">
-        {/* Profile Info */}
-        <Card className="p-4">
-          <h2 className="font-semibold mb-4 flex items-center gap-2">
-            <User className="w-5 h-5 text-primary" />
-            {t("profile.personalInfo", { defaultValue: "Personal Information" })}
-          </h2>
-          <div className="space-y-3">
-            <div className="flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors">
-              <div className="flex-1">
-                <p className="text-sm text-muted-foreground mb-1">{t("profile.name", { defaultValue: "Name" })}</p>
-                <p className="font-medium">{user?.name || "Not set"}</p>
-              </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => toast.info(t("common.editComingSoon", { defaultValue: "Edit profile coming soon!" }))}
-              >
-                <ChevronRight className="w-4 h-4" />
-              </Button>
-            </div>
-            {user?.email && (
-              <div className="flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors">
-                <div className="flex-1">
-                  <p className="text-sm text-muted-foreground mb-1">{t("profile.email", { defaultValue: "Email" })}</p>
-                  <p className="font-medium">{user.email}</p>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => toast.info(t("common.editComingSoon", { defaultValue: "Edit email coming soon!" }))}
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </Button>
-              </div>
-            )}
-            {user?.phone && (
-              <div className="flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors">
-                <div className="flex-1">
-                  <p className="text-sm text-muted-foreground mb-1">{t("profile.phoneNumber", { defaultValue: "Phone Number" })}</p>
-                  <p className="font-medium">{user.phone}</p>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => toast.info(t("common.editComingSoon", { defaultValue: "Edit phone coming soon!" }))}
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </Button>
-              </div>
-            )}
-          </div>
-        </Card>
-
-        {/* Preferences */}
-        <Card className="p-4">
-          <h2 className="font-semibold mb-4 flex items-center gap-2">
-            <Bell className="w-5 h-5 text-primary" />
-            {t("profile.notifications", { defaultValue: "Notifications" })}
-          </h2>
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="font-medium">{t("profile.medicationReminders", { defaultValue: "Medication Reminders" })}</p>
-                <p className="text-sm text-muted-foreground">{t("profile.getNotified", { defaultValue: "Get notified for your doses" })}</p>
-              </div>
-              <Switch
-                checked={prefs.medicationReminders}
-                onCheckedChange={() => handleToggle('medicationReminders')}
-              />
-            </div>
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="font-medium">{t("profile.healthTips", { defaultValue: "Health Tips" })}</p>
-                <p className="text-sm text-muted-foreground">{t("profile.dailyAdvice", { defaultValue: "Daily wellness advice" })}</p>
-              </div>
-              <Switch
-                checked={prefs.healthTips}
-                onCheckedChange={() => handleToggle('healthTips')}
-              />
-            </div>
-          </div>
-        </Card>
-
-        {/* Language */}
-        <Card className="p-4">
-          <h2 className="font-semibold mb-4 flex items-center gap-2">
-            <Globe className="w-5 h-5 text-primary" />
-            {t("profile.language", { defaultValue: "Language" })}
-          </h2>
-          <Button
-            variant="ghost"
-            className="w-full justify-between"
-            onClick={() => setShowLanguageSelector(true)}
-          >
-            <span>{currentLanguage.nativeName}</span>
-            <ChevronRight className="w-4 h-4" />
-          </Button>
-          <p className="text-xs text-muted-foreground mt-2">
-            {t("profile.supports", { defaultValue: "Supports: Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada" })}
-          </p>
-        </Card>
-
-        {/* Accessibility */}
-        <Card className="p-4">
-          <h2 className="font-semibold mb-4">{t("profile.accessibility", { defaultValue: "Accessibility Settings" })}</h2>
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Moon className="w-4 h-4 text-primary" />
-                <div>
-                  <p className="font-medium">{t("profile.darkMode", { defaultValue: "Dark Mode" })}</p>
-                  <p className="text-sm text-muted-foreground">{t("profile.easierOnEyes", { defaultValue: "Easier on the eyes" })}</p>
-                </div>
-              </div>
-              <Switch
-                checked={theme === "dark"}
-                onCheckedChange={toggleTheme}
-              />
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Type className="w-4 h-4 text-primary" />
-                <div>
-                  <p className="font-medium">{t("profile.largeText", { defaultValue: "Large Text" })}</p>
-                  <p className="text-sm text-muted-foreground">{t("profile.increaseFontSize", { defaultValue: "Increase font size" })}</p>
-                </div>
-              </div>
-              <Switch
-                checked={prefs.largeText}
-                onCheckedChange={() => handleToggle('largeText')}
-              />
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Contrast className="w-4 h-4 text-primary" />
-                <div>
-                  <p className="font-medium">{t("profile.highContrast", { defaultValue: "High Contrast" })}</p>
-                  <p className="text-sm text-muted-foreground">{t("profile.betterVisibility", { defaultValue: "Better visibility" })}</p>
-                </div>
-              </div>
-              <Switch
-                checked={prefs.highContrast}
-                onCheckedChange={() => handleToggle('highContrast')}
-              />
-            </div>
-          </div>
-        </Card>
-
-        {/* Logout */}
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button
-              variant="outline"
-              className="w-full text-destructive hover:bg-destructive/10"
-            >
-              {t("common.logOut", { defaultValue: "Log Out" })}
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>{t("common.logOut", { defaultValue: "Log Out" })}</AlertDialogTitle>
-              <AlertDialogDescription>
-                Are you sure you want to log out of your account?
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>{t("common.cancel", { defaultValue: "Cancel" })}</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={handleLogout}
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              >
-                {t("common.logOut", { defaultValue: "Log Out" })}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      </div>
-
       <LanguageSelector open={showLanguageSelector} onOpenChange={setShowLanguageSelector} />
-    </div>
+    </main>
   );
 };
 

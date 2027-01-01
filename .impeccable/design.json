@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-01T13:03:34+00:00",
+  "title": "Design System: Swasthya Vaani",
+  "extensions": {
+    "colorMeta": {
+      "kalnirnay-red": {
+        "role": "primary",
+        "displayName": "Kalnirnay Red",
+        "canonical": "hsl(355 74% 45%)",
+        "cssVar": "--primary",
+        "tonalRamp": [
+          "hsl(355 74% 15%)",
+          "hsl(355 74% 26%)",
+          "hsl(355 74% 37%)",
+          "hsl(355 74% 48%)",
+          "hsl(355 74% 59%)",
+          "hsl(355 74% 70%)",
+          "hsl(355 74% 83%)",
+          "hsl(355 74% 95%)"
+        ]
+      },
+      "red-wash": {
+        "role": "primary",
+        "displayName": "Red Wash",
+        "canonical": "hsl(355 70% 95%)",
+        "cssVar": "--primary-soft",
+        "tonalRamp": [
+          "hsl(355 70% 15%)",
+          "hsl(355 70% 26%)",
+          "hsl(355 70% 37%)",
+          "hsl(355 70% 48%)",
+          "hsl(355 70% 59%)",
+          "hsl(355 70% 70%)",
+          "hsl(355 70% 83%)",
+          "hsl(355 70% 95%)"
+        ]
+      },
+      "on-red": {
+        "role": "primary",
+        "displayName": "On-Red",
+        "canonical": "hsl(40 60% 99%)",
+        "cssVar": "--primary-foreground",
+        "tonalRamp": [
+          "hsl(40 60% 15%)",
+          "hsl(40 60% 26%)",
+          "hsl(40 60% 37%)",
+          "hsl(40 60% 48%)",
+          "hsl(40 60% 59%)",
+          "hsl(40 60% 70%)",
+          "hsl(40 60% 83%)",
+          "hsl(40 60% 95%)"
+        ]
+      },
+      "marigold": {
+        "role": "secondary",
+        "displayName": "Marigold",
+        "canonical": "hsl(44 100% 48%)",
+        "cssVar": "--secondary",
+        "tonalRamp": [
+          "hsl(44 100% 15%)",
+          "hsl(44 100% 26%)",
+          "hsl(44 100% 37%)",
+          "hsl(44 100% 48%)",
+          "hsl(44 100% 59%)",
+          "hsl(44 100% 70%)",
+          "hsl(44 100% 83%)",
+          "hsl(44 100% 95%)"
+        ]
+      },
+      "marigold-wash": {
+        "role": "secondary",
+        "displayName": "Marigold Wash",
+        "canonical": "hsl(44 100% 90%)",
+        "cssVar": "--secondary-soft",
+        "tonalRamp": [
+          "hsl(44 100% 15%)",
+          "hsl(44 100% 26%)",
+          "hsl(44 100% 37%)",
+          "hsl(44 100% 48%)",
+          "hsl(44 100% 59%)",
+          "hsl(44 100% 70%)",
+          "hsl(44 100% 83%)",
+          "hsl(44 100% 95%)"
+        ]
+      },
+      "marigold-ink": {
+        "role": "secondary",
+        "displayName": "Marigold Ink",
+        "canonical": "hsl(38 100% 34%)",
+        "cssVar": "--secondary-ink",
+        "tonalRamp": [
+          "hsl(38 100% 15%)",
+          "hsl(38 100% 26%)",
+          "hsl(38 100% 37%)",
+          "hsl(38 100% 48%)",
+          "hsl(38 100% 59%)",
+          "hsl(38 100% 70%)",
+          "hsl(38 100% 83%)",
+          "hsl(38 100% 95%)"
+        ]
+      },
+      "leaf-green": {
+        "role": "tertiary",
+        "displayName": "Leaf Green",
+        "canonical": "hsl(150 60% 30%)",
+        "cssVar": "--accent",
+        "tonalRamp": [
+          "hsl(150 60% 15%)",
+          "hsl(150 60% 26%)",
+          "hsl(150 60% 37%)",
+          "hsl(150 60% 48%)",
+          "hsl(150 60% 59%)",
+          "hsl(150 60% 70%)",
+          "hsl(150 60% 83%)",
+          "hsl(150 60% 95%)"
+        ]
+      },
+      "green-wash": {
+        "role": "tertiary",
+        "displayName": "Green Wash",
+        "canonical": "hsl(150 40% 92%)",
+        "cssVar": "--accent-soft",
+        "tonalRamp": [
+          "hsl(150 40% 15%)",
+          "hsl(150 40% 26%)",
+          "hsl(150 40% 37%)",
+          "hsl(150 40% 48%)",
+          "hsl(150 40% 59%)",
+          "hsl(150 40% 70%)",
+          "hsl(150 40% 83%)",
+          "hsl(150 40% 95%)"
+        ]
+      },
+      "alarm-red": {
+        "role": "error",
+        "displayName": "Alarm Red",
+        "canonical": "hsl(358 78% 38%)",
+        "cssVar": "--destructive",
+        "tonalRamp": [
+          "hsl(358 78% 15%)",
+          "hsl(358 78% 26%)",
+          "hsl(358 78% 37%)",
+          "hsl(358 78% 48%)",
+          "hsl(358 78% 59%)",
+          "hsl(358 78% 70%)",
+          "hsl(358 78% 83%)",
+          "hsl(358 78% 95%)"
+        ]
+      },
+      "leaf-paper": {
+        "role": "neutral",
+        "displayName": "Leaf Paper",
+        "canonical": "hsl(42 45% 96%)",
+        "cssVar": "--background",
+        "tonalRamp": [
+          "hsl(42 45% 15%)",
+          "hsl(42 45% 26%)",
+          "hsl(42 45% 37%)",
+          "hsl(42 45% 48%)",
+          "hsl(42 45% 59%)",
+          "hsl(42 45% 70%)",
+          "hsl(42 45% 83%)",
+          "hsl(42 45% 95%)"
+        ]
+      },
+      "leaf-white": {
+        "role": "neutral",
+        "displayName": "Leaf White",
+        "canonical": "hsl(40 60% 99.5%)",
+        "cssVar": "--card",
+        "tonalRamp": [
+          "hsl(40 60% 15%)",
+          "hsl(40 60% 26%)",
+          "hsl(40 60% 37%)",
+          "hsl(40 60% 48%)",
+          "hsl(40 60% 59%)",
+          "hsl(40 60% 70%)",
+          "hsl(40 60% 83%)",
+          "hsl(40 60% 95%)"
+        ]
+      },
+      "calendar-black": {
+        "role": "neutral",
+        "displayName": "Calendar Black",
+        "canonical": "hsl(24 13% 9%)",
+        "cssVar": "--foreground",
+        "tonalRamp": [
+          "hsl(24 13% 15%)",
+          "hsl(24 13% 26%)",
+          "hsl(24 13% 37%)",
+          "hsl(24 13% 48%)",
+          "hsl(24 13% 59%)",
+          "hsl(24 13% 70%)",
+          "hsl(24 13% 83%)",
+          "hsl(24 13% 95%)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "hsl(28 9% 37%)",
+        "cssVar": "--muted-foreground",
+        "tonalRamp": [
+          "hsl(28 9% 15%)",
+          "hsl(28 9% 26%)",
+          "hsl(28 9% 37%)",
+          "hsl(28 9% 48%)",
+          "hsl(28 9% 59%)",
+          "hsl(28 9% 70%)",
+          "hsl(28 9% 83%)",
+          "hsl(28 9% 95%)"
+        ]
+      },
+      "dust": {
+        "role": "neutral",
+        "displayName": "Dust",
+        "canonical": "hsl(40 30% 92%)",
+        "cssVar": "--muted",
+        "tonalRamp": [
+          "hsl(40 30% 15%)",
+          "hsl(40 30% 26%)",
+          "hsl(40 30% 37%)",
+          "hsl(40 30% 48%)",
+          "hsl(40 30% 59%)",
+          "hsl(40 30% 70%)",
+          "hsl(40 30% 83%)",
+          "hsl(40 30% 95%)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "hsl(40 27% 85%)",
+        "cssVar": "--border",
+        "tonalRamp": [
+          "hsl(40 27% 15%)",
+          "hsl(40 27% 26%)",
+          "hsl(40 27% 37%)",
+          "hsl(40 27% 48%)",
+          "hsl(40 27% 59%)",
+          "hsl(40 27% 70%)",
+          "hsl(40 27% 83%)",
+          "hsl(40 27% 95%)"
+        ]
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "hsl(30 10% 62%)",
+        "cssVar": "--input",
+        "tonalRamp": [
+          "hsl(30 10% 15%)",
+          "hsl(30 10% 26%)",
+          "hsl(30 10% 37%)",
+          "hsl(30 10% 48%)",
+          "hsl(30 10% 59%)",
+          "hsl(30 10% 70%)",
+          "hsl(30 10% 83%)",
+          "hsl(30 10% 95%)"
+        ]
+      },
+      "shell-ink": {
+        "role": "neutral",
+        "displayName": "Shell Ink",
+        "canonical": "hsl(36 18% 74%)",
+        "cssVar": "--shell-foreground",
+        "tonalRamp": [
+          "hsl(36 18% 15%)",
+          "hsl(36 18% 26%)",
+          "hsl(36 18% 37%)",
+          "hsl(36 18% 48%)",
+          "hsl(36 18% 59%)",
+          "hsl(36 18% 70%)",
+          "hsl(36 18% 83%)",
+          "hsl(36 18% 95%)"
+        ]
+      },
+      "shell-active": {
+        "role": "neutral",
+        "displayName": "Shell Active",
+        "canonical": "hsl(44 100% 52%)",
+        "cssVar": "--shell-active",
+        "tonalRamp": [
+          "hsl(44 100% 15%)",
+          "hsl(44 100% 26%)",
+          "hsl(44 100% 37%)",
+          "hsl(44 100% 48%)",
+          "hsl(44 100% 59%)",
+          "hsl(44 100% 70%)",
+          "hsl(44 100% 83%)",
+          "hsl(44 100% 95%)"
+        ]
+      },
+      "wall": {
+        "role": "neutral",
+        "displayName": "Wall",
+        "canonical": "hsl(36 28% 88%)",
+        "cssVar": "--wall",
+        "tonalRamp": [
+          "hsl(36 28% 15%)",
+          "hsl(36 28% 26%)",
+          "hsl(36 28% 37%)",
+          "hsl(36 28% 48%)",
+          "hsl(36 28% 59%)",
+          "hsl(36 28% 70%)",
+          "hsl(36 28% 83%)",
+          "hsl(36 28% 95%)"
+        ]
+      }
+    },
+    "colorModes": {
+      "source": "src/index.css",
+      "modes": [
+        ":root (light)",
+        ".dark",
+        ".mode-high-contrast",
+        ".dark.mode-high-contrast"
+      ],
+      "largeText": "html.mode-large-text { font-size: 118.75% } scales every rem size"
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Date Numeral",
+        "purpose": "The red calendar date on today's leaf (and the 404 numeral). Calendar dates only."
+      },
+      "headline": {
+        "displayName": "Condensed Headline",
+        "purpose": "Page-header titles (2.125rem), medicine names and login (2.6rem), result-leaf titles (1.9-2rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section heads, dialog titles; weekday on the leaf at 1.75rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Readable content; never below 1rem."
+      },
+      "dose-time": {
+        "displayName": "Dose Time",
+        "purpose": "Tabular time column in dose rows."
+      },
+      "label": {
+        "displayName": "Label Caps",
+        "purpose": "Leaf month/Saka strip and table column heads only; uppercase."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-leaf",
+        "value": "0 1px 0 hsl(40 27% 85%), 0 8px 24px -16px hsl(24 30% 20% / 0.25)",
+        "purpose": "Calendar leaves only (var --shadow-leaf, redefined in dark)."
+      },
+      {
+        "name": "shadow-column",
+        "value": "0 0 0 1px hsl(36 20% 78%), 0 30px 80px -30px hsl(24 30% 20% / 0.35)",
+        "purpose": "App column on the wall, 640px and up (var --shadow-column)."
+      },
+      {
+        "name": "shadow-popover",
+        "value": "0 16px 40px -16px hsl(24 30% 10% / 0.4)",
+        "purpose": "Search-suggestion list."
+      },
+      {
+        "name": "shadow-dialog",
+        "value": "0 24px 60px -20px hsl(24 30% 10% / 0.45)",
+        "purpose": "Modal dialogs."
+      },
+      {
+        "name": "rule-under-header",
+        "value": "0 1px 0 hsl(var(--border))",
+        "purpose": "Printed rule under the inner-screen page header."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "House easing for leaf-turn, voice ring and fade-in."
+      },
+      {
+        "name": "leaf-turn",
+        "value": "520ms ease-out-expo; from perspective(900px) rotateX(-8deg) translateY(-6px), opacity 0.4, origin top",
+        "purpose": "Today's leaf entering, like a page dropping off the calendar."
+      },
+      {
+        "name": "voice-ring",
+        "value": "1.2s ease-out-expo infinite; box-shadow 0 -> 14px primary at 0.45 -> 0",
+        "purpose": "Voice button while recording."
+      },
+      {
+        "name": "fade-in",
+        "value": "0.35s ease-out-expo; translateY(10px) -> 0",
+        "purpose": "Results and scanner leaves appearing."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.98) on :active",
+        "purpose": "Buttons and action tiles."
+      },
+      {
+        "name": "tab-tick",
+        "value": "transform 300ms scaleX 0 -> 1",
+        "purpose": "Active tab marker."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation: none under prefers-reduced-motion",
+        "purpose": "leaf, voice, fade-in and scale-in animations disabled."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "column-shadow",
+        "value": "640px"
+      },
+      {
+        "name": "colophon",
+        "value": "1024px"
+      }
+    ],
+    "stateMarks": {
+      "size": "1.25rem",
+      "taken": "filled hsl(var(--accent)) disc",
+      "next": "open ring, 3px hsl(var(--secondary-ink))",
+      "upcoming": "open ring, 2.5px hsl(var(--foreground))",
+      "missed": "3px x 1.25rem hsl(var(--primary)) dash, name struck through in primary at 2px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action: red stamp, 48px tall.",
+      "html": "<button class=\"ds-btn-primary\">Save reminder</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border:0;border-radius:12px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));font:600 0.975rem/1 'Anek Latin',system-ui,sans-serif;cursor:pointer;transition:background-color .15s,transform .15s}.ds-btn-primary:hover{background:hsl(var(--primary)/.9)}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:3px solid hsl(var(--ring));outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action: 1.5px printed black stroke on leaf white.",
+      "html": "<button class=\"ds-btn-outline\">Snooze</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border:1.5px solid hsl(var(--foreground)/.8);border-radius:12px;background:hsl(var(--card));color:hsl(var(--foreground));font:600 0.975rem/1 'Anek Latin',system-ui,sans-serif;cursor:pointer;transition:background-color .15s,transform .15s}.ds-btn-outline:hover{background:hsl(var(--muted))}.ds-btn-outline:active{transform:scale(.98)}.ds-btn-outline:focus-visible{outline:3px solid hsl(var(--ring));outline-offset:2px}"
+    },
+    {
+      "name": "Search Field with Voice",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Primary search row: 56px field with black border beside the black voice button.",
+      "html": "<form class=\"ds-search\" role=\"search\"><label class=\"ds-search-field\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" placeholder=\"Search medicines...\" aria-label=\"Search medicines\"></label><button type=\"button\" class=\"ds-voice\" aria-label=\"Search by voice\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><path d=\"M12 19v3\"/></svg></button></form>",
+      "css": ".ds-search{display:flex;gap:8px;max-width:408px}.ds-search-field{position:relative;flex:1;display:flex;align-items:center}.ds-search-field svg{position:absolute;left:16px;color:hsl(var(--muted-foreground));pointer-events:none}.ds-search-field input{width:100%;height:56px;padding:0 16px 0 48px;border:1.5px solid hsl(var(--foreground)/.85);border-radius:12px;background:hsl(var(--card));color:hsl(var(--foreground));font:400 1.0625rem 'Anek Latin',system-ui,sans-serif;caret-color:hsl(var(--primary))}.ds-search-field input::placeholder{color:hsl(var(--muted-foreground))}.ds-search-field input:focus-visible{outline:none;box-shadow:0 0 0 3px hsl(var(--ring)/.3)}.ds-voice{display:grid;place-items:center;width:56px;height:56px;flex-shrink:0;border:0;border-radius:12px;background:hsl(var(--foreground));color:hsl(var(--background));cursor:pointer;transition:background-color .15s}.ds-voice:hover{background:hsl(var(--foreground)/.85)}.ds-voice:focus-visible{outline:3px solid hsl(var(--ring));outline-offset:2px}.ds-voice[aria-pressed=true]{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}"
+    },
+    {
+      "name": "Symptom Chip",
+      "kind": "chip",
+      "refersTo": "chip-symptom",
+      "description": "Toggle pill, 48px; selected fills calendar black with a check.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Fever</button><button class=\"ds-chip\" aria-pressed=\"false\">Cough</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1.5px solid hsl(var(--input));border-radius:999px;background:hsl(var(--card));color:hsl(var(--foreground));font:600 1rem 'Anek Latin',system-ui,sans-serif;cursor:pointer;transition:border-color .15s,background-color .15s}.ds-chip:hover{border-color:hsl(var(--foreground))}.ds-chip:focus-visible{outline:3px solid hsl(var(--ring));outline-offset:2px}.ds-chip[aria-pressed=true]{border-color:hsl(var(--foreground));background:hsl(var(--foreground));color:hsl(var(--background))}"
+    },
+    {
+      "name": "Tags",
+      "kind": "chip",
+      "refersTo": "tag-prescription",
+      "description": "Small bold pills: category (dust), prescription (red on red wash), next-dose countdown (black on marigold).",
+      "html": "<div class=\"ds-tags\"><span class=\"ds-tag\">Analgesic</span><span class=\"ds-tag ds-tag-rx\">Prescription</span><span class=\"ds-tag ds-tag-next\">in 3 h</span></div>",
+      "css": ".ds-tags{display:flex;gap:6px;flex-wrap:wrap}.ds-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:hsl(var(--muted));color:hsl(var(--foreground));font:600 0.8rem 'Anek Latin',system-ui,sans-serif}.ds-tag-rx{background:hsl(var(--primary-soft));color:hsl(var(--primary))}.ds-tag-next{background:hsl(var(--secondary));color:hsl(var(--secondary-foreground));font-weight:700}"
+    },
+    {
+      "name": "Day Leaf with Dose Rows",
+      "kind": "card",
+      "refersTo": "leaf",
+      "description": "Signature: red-edged calendar leaf, monumental date numeral, dose rows with printed state marks and a labelled Take button.",
+      "html": "<section class=\"ds-leaf\"><div class=\"ds-leaf-strip\"><span>January 2027</span><span>Pausa · पौष</span></div><div class=\"ds-leaf-date\"><span class=\"ds-numeral\">1</span><div><h2>Friday</h2><p>शुक्रवार · 11 Pausa, 1948 Śaka</p></div></div><div class=\"ds-leaf-head\"><h3>Today's doses</h3><span>1 of 3 taken</span></div><ol class=\"ds-doses\"><li><span class=\"ds-mark ds-mark-taken\"></span><span class=\"ds-time\">08:00</span><span class=\"ds-dose\"><b>Vitamin D3</b><small>1 capsule · with food</small></span><span class=\"ds-taken\">Taken</span></li><li><span class=\"ds-mark ds-mark-missed\"></span><span class=\"ds-time\">09:00</span><span class=\"ds-dose\"><b class=\"ds-struck\">Paracetamol</b><small><em>Missed</em> 500mg · after food</small></span><button class=\"ds-take\">Take</button></li><li><span class=\"ds-mark ds-mark-next\"></span><span class=\"ds-time\">21:00</span><span class=\"ds-dose\"><b>Paracetamol</b><small><i class=\"ds-next\">in 3 h</i> 500mg · after food</small></span><button class=\"ds-take\">Take</button></li></ol></section>",
+      "css": ".ds-leaf{max-width:380px;padding:12px 20px 16px;background:hsl(var(--card));color:hsl(var(--card-foreground));border-top:6px solid hsl(var(--primary));border-radius:0 0 14px 14px;box-shadow:var(--shadow-leaf);font-family:'Anek Latin','Anek Devanagari',system-ui,sans-serif;font-feature-settings:'tnum' 1}.ds-leaf-strip{display:flex;justify-content:space-between;color:hsl(var(--primary));font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.ds-leaf-date{display:flex;align-items:flex-end;gap:16px;margin-top:4px}.ds-numeral{font-size:7.5rem;font-weight:800;font-stretch:78%;line-height:.86;letter-spacing:-.02em;color:hsl(var(--primary))}.ds-leaf-date div{padding-bottom:12px}.ds-leaf-date h2{margin:0;font-size:1.75rem;font-weight:700;line-height:1}.ds-leaf-date p{margin:6px 0 0;font-size:.95rem;color:hsl(var(--muted-foreground))}.ds-leaf-head{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid hsl(var(--border))}.ds-leaf-head h3{margin:0;font-size:1.05rem;font-weight:700}.ds-leaf-head span{font-size:.95rem;font-weight:600;color:hsl(var(--muted-foreground))}.ds-doses{list-style:none;margin:4px 0 0;padding:0}.ds-doses li{display:grid;grid-template-columns:1.25rem 3.25rem 1fr auto;align-items:center;column-gap:12px;padding:10px 0;border-bottom:1px solid hsl(var(--border)/.7)}.ds-doses li:last-child{border-bottom:0}.ds-mark{display:inline-block;width:1.25rem;height:1.25rem;border-radius:999px;box-sizing:border-box}.ds-mark-taken{background:hsl(var(--accent))}.ds-mark-next{border:3px solid hsl(var(--secondary-ink))}.ds-mark-missed{height:3px;border-radius:2px;background:hsl(var(--primary))}.ds-time{font-size:1.125rem;font-weight:700}.ds-dose b{display:block;font-size:1.0625rem;font-weight:600}.ds-struck{color:hsl(var(--muted-foreground));text-decoration:line-through hsl(var(--primary)) 2px}.ds-dose small{display:flex;gap:8px;font-size:.875rem;color:hsl(var(--muted-foreground))}.ds-dose em{font-style:normal;font-weight:700;color:hsl(var(--primary))}.ds-next{font-style:normal;padding:1px 8px;border-radius:999px;background:hsl(var(--secondary));color:hsl(var(--secondary-foreground));font-weight:700;font-size:.8125rem}.ds-taken{font-size:.875rem;font-weight:700;color:hsl(var(--accent))}.ds-take{height:36px;padding:0 12px;border:1.5px solid hsl(var(--foreground)/.85);border-radius:10px;background:transparent;color:hsl(var(--foreground));font:700 .9rem 'Anek Latin',system-ui,sans-serif;cursor:pointer;transition:background-color .15s}.ds-take:hover{background:hsl(var(--muted))}.ds-take:focus-visible{outline:3px solid hsl(var(--ring));outline-offset:2px}"
+    },
+    {
+      "name": "Action Tiles",
+      "kind": "custom",
+      "refersTo": "tile-scan",
+      "description": "Two deliberately unequal Home tiles: solid red Scan, white-sheet Symptoms.",
+      "html": "<nav class=\"ds-tiles\"><a class=\"ds-tile ds-tile-scan\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/></svg><span><b>Scan a strip</b><small>Read the label with your camera</small></span></a><a class=\"ds-tile ds-tile-sheet\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3\"/><path d=\"M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/></svg><span><b>Check symptoms</b><small>Fever, cough, pain and more</small></span></a></nav>",
+      "css": ".ds-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:408px;font-family:'Anek Latin',system-ui,sans-serif}.ds-tile{display:flex;flex-direction:column;justify-content:space-between;min-height:7.5rem;padding:16px;border-radius:14px;text-decoration:none;transition:transform .15s,border-color .15s}.ds-tile:active{transform:scale(.98)}.ds-tile:focus-visible{outline:3px solid hsl(var(--ring));outline-offset:2px}.ds-tile b{display:block;font-size:1.125rem;font-weight:700;line-height:1.2}.ds-tile small{display:block;font-size:.875rem;line-height:1.35}.ds-tile-scan{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}.ds-tile-scan small{opacity:.85}.ds-tile-sheet{background:hsl(var(--card));color:hsl(var(--foreground));border:1px solid hsl(var(--border))}.ds-tile-sheet svg{color:hsl(var(--primary))}.ds-tile-sheet small{color:hsl(var(--muted-foreground))}.ds-tile-sheet:hover{border-color:hsl(var(--foreground)/.5)}"
+    },
+    {
+      "name": "Urgent Help Band",
+      "kind": "custom",
+      "refersTo": "urgent-band",
+      "description": "Solid red alert above symptom results when a red-flag symptom is selected.",
+      "html": "<section class=\"ds-urgent\" role=\"alert\"><h2><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v4M12 16h.01\"/></svg>Get medical help now</h2><p>Chest pain can be a sign of an emergency. Call 108 or go to the nearest hospital, especially if you notice:</p><ul><li>Pain spreading to the arm or jaw</li></ul></section>",
+      "css": ".ds-urgent{max-width:400px;padding:16px 20px;border-radius:14px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));font-family:'Anek Latin',system-ui,sans-serif}.ds-urgent h2{display:flex;align-items:center;gap:8px;margin:0;font-size:1.35rem;font-weight:800}.ds-urgent p{margin:4px 0 0;font-size:1rem;line-height:1.375}.ds-urgent ul{list-style:none;margin:8px 0 0;padding:0}.ds-urgent li{display:flex;gap:12px;padding:4px 0;font-weight:600}.ds-urgent li::before{content:'';flex-shrink:0;width:12px;height:6px;margin-top:.6rem;border-radius:999px;background:hsl(var(--primary-foreground))}"
+    },
+    {
+      "name": "Bottom Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Black shell, five tabs, marigold active state with a top tick.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Main\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg>Home</a><a class=\"ds-tab\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/></svg>Reminders</a><a class=\"ds-tab\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/></svg>Profile</a></nav>",
+      "css": ".ds-tabs{display:flex;height:72px;max-width:440px;background:hsl(var(--shell));font-family:'Anek Latin',system-ui,sans-serif}.ds-tab{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:hsl(var(--shell-foreground));font-size:.75rem;font-weight:600;text-decoration:none;transition:color .2s}.ds-tab:hover{color:hsl(var(--primary-foreground))}.ds-tab:focus-visible{outline:3px solid hsl(var(--shell-active));outline-offset:-3px}.ds-tab::before{content:'';position:absolute;top:0;width:40px;height:3px;border-radius:0 0 999px 999px;background:hsl(var(--shell-active));transform:scaleX(0);transition:transform .3s}.ds-tab[aria-current=page]{color:hsl(var(--shell-active))}.ds-tab[aria-current=page]::before{transform:scaleX(1)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Kalnirnay Day Leaf",
+    "overview": "Swasthya Vaani keeps medicines the way an Indian household keeps its days: on the wall-calendar leaf. The working surface is a warm white sheet with a thick red top edge, a monumental red date numeral, and the day's doses printed underneath as rows, each with a state mark. Red and calendar black do almost all the work. Marigold marks \"today / next\" and leaf green marks \"taken\". The whole app sits in a single phone-width column. On a desktop that column stands against a warm wall, with a small colophon in the margin.\n\nIt is dense the way a printed calendar is dense, not the way a dashboard is. There are few surfaces, the type is heavy and condensed for numbers and titles, figures are tabular everywhere, and hairline rules divide rows instead of boxing them. The system is built for older eyes first. Body text is at least 17px, controls are 48–56px tall, taps are never smaller than 44px, and large text and high contrast are full token sets, not afterthoughts. One Indic-wide type family (Anek, with a cut per script) carries all eight languages, so Hindi, Tamil or Bengali text has the same weight and voice as English.\n\nIt rejects the look it replaced: purple-to-teal gradient headers, a grid of same-size quick-action cards, and stock component-library cards.",
+    "keyCharacteristics": [
+      "Calendar leaf with a 6px red top edge as the signature surface",
+      "Red and black on warm leaf paper; marigold = next, green = taken",
+      "Condensed, extra-bold numerals and titles; tabular figures throughout",
+      "Dose states shown as printed marks: filled disc, open ring, struck dash",
+      "Phone-width column (max 440px) with a black bottom tab bar on every platform",
+      "Large text and high contrast are complete token sets"
+    ],
+    "rules": [
+      {
+        "name": "The One Job Rule",
+        "body": "Each signal colour means one thing. Marigold means next or today. Green means taken. Red means the calendar's voice, missed, or urgent. Never use green for decoration or marigold for a generic highlight.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Stroke Rule",
+        "body": "A thin mark or stroke in marigold uses Marigold Ink, never plain Marigold. Plain Marigold is only for fills under black text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every figure is tabular and lining. Times, dates, doses and counts always line up in a column.",
+        "section": "typography"
+      },
+      {
+        "name": "The Condensed-Is-For-Print Rule",
+        "body": "Narrow widths (78% and 84%) are only for the date numeral and headline titles. Body, labels and controls stay at normal width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-On-Paper Rule",
+        "body": "Show depth with a whiter sheet and a rule line first. Add a shadow only for the leaf, the column and true overlays.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Red Edge Rule",
+        "body": "A 6px Kalnirnay Red top border marks a calendar leaf: today's leaf, inner-screen page headers, the medicine-detail header, and the result leaves on the scanner and symptom checker. This is the system's signature. Put it on full leaves only. Never add it to buttons, tiles or small cards.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do put a calendar leaf's 6px Kalnirnay Red top edge only on full-width leaves and page headers, with square top corners and 14px bottom corners.",
+      "Do show dose state with the four printed marks (filled green disc, marigold-ink open ring, black open ring, red dash with red strike-through), always next to a word or an action label.",
+      "Do set every figure tabular, and set dates and titles in condensed 800-weight Anek (78% width for numerals, 84% for titles).",
+      "Do keep controls 48px tall (56px for the primary search row) with a 44px minimum tap area, and body text at 1.0625rem or larger.",
+      "Do make the two Home action tiles different from each other (red Scan, white Symptoms sheet). Don't let them turn into a uniform grid.",
+      "Do define every new colour token for light, dark, high contrast and dark high contrast, and size everything in rem so large text scales it.",
+      "Do keep destructive actions in Alarm Red, behind a confirmation, and away from the primary actions."
+    ],
+    "donts": [
+      "Don't use gradient headers, same-size quick-action card grids, or health-tip carousels. These are what the redesign replaced.",
+      "Don't use plain marigold for strokes or text on paper. Use Marigold Ink.",
+      "Don't use spaced capitals for anything other than the leaf's month strip and table column heads. They are not kickers or section eyebrows.",
+      "Don't nest a card or sheet inside a leaf. Divide a leaf's content with rules.",
+      "Don't add shadows beyond the leaf lift, the column, the popover and the dialog. No hard offset shadows, no glows.",
+      "Don't bring in a second typeface or a script-specific fallback that changes the voice. The Anek stack covers all eight languages."
+    ]
+  }
+}

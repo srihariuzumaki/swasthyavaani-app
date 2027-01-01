@@ -20,7 +20,7 @@ const initializeGemini = () => {
 
     try {
         genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-        model = genAI.getGenerativeModel({ model: 'gemini-pro' });
+        model = genAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite' }, { timeout: 20000 });
         console.log('Gemini AI initialized successfully');
         return true;
     } catch (error) {
@@ -47,8 +47,8 @@ export const extractTextFromImageWithGemini = async (imageBase64, scanType = 'la
             genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
         }
 
-        // Use gemini-2.5-flash for vision (from official Google docs)
-        const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+        // All current Gemini models accept images; use the fast stable model (overridable).
+        const model = genAI.getGenerativeModel({ model: process.env.GEMINI_VISION_MODEL || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite' }, { timeout: 25000 });
 
         // Clean base64 string
         const cleanBase64 = imageBase64.replace(/^data:image\/[a-z]+;base64,/, '');

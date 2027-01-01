@@ -173,7 +173,7 @@ const AIAssistant = () => {
 
   return (
     <Card className="flex flex-col h-[500px] max-w-2xl mx-auto">
-      <div className="p-4 border-b bg-gradient-to-r from-primary to-secondary">
+      <div className="p-4 border-b bg-primary">
         <h3 className="font-semibold text-white flex items-center gap-2">
           <Mic className="w-5 h-5" />
           Swasthya Vaani AI Assistant

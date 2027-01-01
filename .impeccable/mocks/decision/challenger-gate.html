@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;background:#F4F4F2;color:#101418;font-family:'Anek Latin',sans-serif;font-variant-numeric:tabular-nums}
+.pass{margin:20px 16px;background:#fff;border-radius:12px;display:grid;grid-template-columns:1fr 92px;overflow:hidden}
+.pass .a{padding:16px}.pass .b{border-left:2px dashed #D0D3D6;padding:16px 10px;text-align:center}
+.lab{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8A9199}
+.pass h1{font-size:28px;font-weight:800;margin:2px 0 10px}
+.seg{display:flex;gap:18px}.seg b{display:block;font-size:20px}
+.code{height:46px;margin-top:8px;background:repeating-linear-gradient(90deg,#101418 0 2px,#fff 2px 4px,#101418 4px 7px,#fff 7px 9px)}
+.board{margin:0 16px;background:#101418;color:#fff;border-radius:12px;padding:6px 0}
+.hd,.r{display:grid;grid-template-columns:62px 1fr 80px;padding:10px 14px;font-size:16px}
+.hd{font-size:11px;letter-spacing:.1em;color:#8A9199;font-weight:700}
+.r{border-top:1px solid #23292F}
+.r .s{font-weight:700;text-align:right}.alert{color:#FF5A1F}
+.search{margin:16px;height:54px;border-radius:10px;background:#fff;border:1.5px solid #101418;display:flex;align-items:center;padding:0 16px;color:#8A9199;font-size:17px}
+.tab{position:absolute;bottom:0;left:0;right:0;height:76px;background:#fff;display:flex;justify-content:space-around;align-items:center;font-size:13px;color:#8A9199}.tab .on{color:#101418;font-weight:700}
+</style></head><body>
+<div class="pass"><div class="a"><div class="lab">NEXT DOSE</div><h1>Vitamin D3</h1><div class="seg"><div><span class="lab">TIME</span><b>20:00</b></div><div><span class="lab">DOSE</span><b>60K IU</b></div><div><span class="lab">WITH</span><b>Milk</b></div></div></div><div class="b"><div class="lab">SEQ</div><b style="font-size:26px">03</b><div class="code"></div></div></div>
+<div class="board"><div class="hd"><span>TIME</span><span>MEDICINE</span><span style="text-align:right">STATUS</span></div>
+<div class="r"><span>08:00</span><span>Paracetamol 650</span><span class="s" style="color:#8A9199">Taken</span></div>
+<div class="r"><span>13:00</span><span>Pantoprazole 40</span><span class="s alert">Missed</span></div>
+<div class="r"><span>20:00</span><span>Vitamin D3 60K</span><span class="s">On time</span></div>
+<div class="r"><span>22:00</span><span>Metformin 500</span><span class="s">Later</span></div></div>
+<div class="search">Search a medicine…</div>
+<div class="tab"><span class="on">Board</span><span>Search</span><span>Symptoms</span><span>Reminders</span><span>Me</span></div>
+</body></html>

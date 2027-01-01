@@ -15,7 +15,7 @@ const Index = () => {
   }, [navigate]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary via-secondary to-accent">
+    <div className="flex min-h-screen items-center justify-center bg-background">
       <LogoLoader size="lg" showText text="Loading..." />
     </div>
   );

@@ -23,7 +23,9 @@
     "languageChangeError": "ಭಾಷೆಯನ್ನು ಬದಲಾಯಿಸಲು ವಿಫಲವಾಗಿದೆ",
     "loggedOut": "ಯಶಸ್ವಿಯಾಗಿ ಲಾಗ್ ಔಟ್ ಆಗಿದೆ!",
     "editComingSoon": "ಸಂಪಾದನೆ ಶೀಘ್ರದಲ್ಲೇ ಬರುತ್ತಿದೆ!",
-    "notSet": "ಸೆಟ್ ಮಾಡಲಾಗಿಲ್ಲ"
+    "notSet": "ಸೆಟ್ ಮಾಡಲಾಗಿಲ್ಲ",
+    "listen": "ಆಲಿಸಿ",
+    "stop": "ನಿಲ್ಲಿಸಿ"
   },
   "home": {
     "greeting": "ನಮಸ್ಕಾರ, {{name}}!",
@@ -39,7 +41,20 @@
     "symptomChecker": "ಲಕ್ಷಣ ಪರಿಶೀಲಕ",
     "symptomAnalyzer": "ಕಸ್ಟಮ್ ಲಕ್ಷಣ ವಿಶ್ಲೇಷಕ",
     "myMedicines": "ನನ್ನ ಮದ್ದುಗಳು",
-    "trackHealth": "ಆರೋಗ್ಯವನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ"
+    "trackHealth": "ಆರೋಗ್ಯವನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ",
+    "todayDoses": "ಇಂದಿನ ಡೋಸ್‌ಗಳು",
+    "dosesTaken": "{{total}} ರಲ್ಲಿ {{taken}} ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ",
+    "noDosesToday": "ಇಂದು ಯಾವುದೇ ಡೋಸ್ ಇಲ್ಲ.",
+    "addReminder": "ಜ್ಞಾಪನೆ ಸೇರಿಸಿ",
+    "allReminders": "ಎಲ್ಲಾ ಜ್ಞಾಪನೆಗಳು",
+    "inMinutes": "{{count}} ನಿಮಿಷದಲ್ಲಿ",
+    "inHours": "{{count}} ಗಂಟೆಯಲ್ಲಿ",
+    "scanStrip": "ಸ್ಟ್ರಿಪ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+    "scanStripDesc": "ಕ್ಯಾಮೆರಾದಿಂದ ಲೇಬಲ್ ಓದಿ",
+    "checkSymptoms": "ಲಕ್ಷಣಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "checkSymptomsDesc": "ಜ್ವರ, ಕೆಮ್ಮು, ನೋವು ಮತ್ತು ಇನ್ನಷ್ಟು",
+    "searchByVoice": "ಧ್ವನಿಯಿಂದ ಹುಡುಕಿ",
+    "stopListening": "ಕೇಳುವುದನ್ನು ನಿಲ್ಲಿಸಿ"
   },
   "medicine": {
     "details": "ಮದ್ದು ವಿವರಗಳು",
@@ -112,7 +127,9 @@
     "title": "ಮದ್ದು ನೆನಪುಗಳು",
     "subtitle": "ನಿಮ್ಮ ಮದ್ದನ್ನು ಎಂದಿಗೂ ಮರೆಯಬೇಡಿ",
     "addNewReminder": "ಹೊಸ ನೆನಪು ಸೇರಿಸಿ",
-    "help": "ಸಹಾಯ"
+    "help": "ಸಹಾಯ",
+    "allReminders": "ಎಲ್ಲಾ ಜ್ಞಾಪನೆಗಳು",
+    "allDone": "ಇಂದಿನ ಎಲ್ಲಾ ಡೋಸ್‌ಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ."
   },
   "login": {
     "mobileLogin": "ಮೊಬೈಲ್ ಲಾಗಿನ್",
@@ -192,5 +209,10 @@
     "mr": "मराठी (Marathi)",
     "gu": "ગુજરાતી (Gujarati)",
     "kn": "ಕನ್ನಡ (Kannada)"
+  },
+  "dose": {
+    "taken": "ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ",
+    "missed": "ತಪ್ಪಿದೆ",
+    "take": "ತೆಗೆದುಕೊಳ್ಳಿ"
   }
 }

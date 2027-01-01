@@ -227,72 +227,45 @@ const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
         }
     };
 
-    const getStepIcon = () => {
-        if (step === 'phone') return <Phone className="w-8 h-8 animate-pulse" />;
-        if (step === 'otp') return <MessageSquare className="w-8 h-8 animate-bounce" />;
-        return <User className="w-8 h-8 animate-pulse" />;
-    };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-background via-muted/50 to-background flex items-center justify-center p-4 relative overflow-hidden">
-            {/* Decorative Background Elements */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-                <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-            </div>
-
-            <div className={`w-full max-w-md transition-all duration-500 relative z-10 ${animateStep ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
-                {/* App Name Header */}
-                <div className="text-center mb-6 animate-fade-in">
-                    <div className="flex items-center justify-center gap-2 mb-3">
-                        <AppLogo size="md" />
-                    </div>
-                    <h1 className="text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent mb-1">
+        <div className="flex min-h-[calc(100dvh-2.5rem)] flex-col px-5 pb-8 pt-10">
+            <div className={`w-full transition-opacity duration-300 ${animateStep ? 'opacity-0' : 'opacity-100'}`}>
+                <div className="animate-fade-in">
+                    <AppLogo size="lg" />
+                    <h1 className="condensed mt-5 text-[2.6rem] font-extrabold leading-[0.95] tracking-[-0.02em]">
                         {t('app.name', { defaultValue: 'Swasthya Vaani' })}
                     </h1>
-                    <p className="text-sm text-muted-foreground font-medium">
+                    <p className="mt-2 text-[1.0625rem] text-muted-foreground">
                         {t('app.tagline', { defaultValue: 'Your Health Companion' })}
                     </p>
                 </div>
 
-                <Card className="border-0 shadow-[var(--shadow-medical)] backdrop-blur-sm bg-card/95 animate-fade-in">
-                    {/* Gradient Header */}
-                    <div className="bg-gradient-to-br from-primary via-secondary to-accent p-6 pt-8 rounded-t-xl relative overflow-hidden">
-                        <div className="absolute inset-0 opacity-20" style={{
-                            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-                        }}></div>
-                        
-                        <div className="relative z-10 text-center space-y-4">
-                            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/20 backdrop-blur-md border-2 border-white/30 shadow-lg animate-pulse">
-                                {getStepIcon()}
-                            </div>
-                            
-                            <div>
-                                <CardTitle className="text-2xl font-bold text-white mb-2 flex items-center justify-center gap-2">
-                                    {step === 'phone' ? (
-                                        <>
-                                            <Phone className="w-5 h-5" />
-                                            {t('login.mobileLogin', { defaultValue: 'Mobile Login' })}
-                                        </>
-                                    ) : step === 'otp' ? (
-                                        <>
-                                            <MessageSquare className="w-5 h-5" />
-                                            {t('login.enterOTPField', { defaultValue: 'Enter OTP' })}
-                                        </>
-                                    ) : (
-                                        <>
-                                            <User className="w-5 h-5" />
-                                            {t('login.completeRegistration', { defaultValue: 'Complete Registration' })}
-                                        </>
-                                    )}
-                                </CardTitle>
-                                <CardDescription className="text-white/90 text-base">
-                                    {step === 'phone' && t('login.enterPhone', { defaultValue: 'Enter your mobile number to get started' })}
-                                    {step === 'otp' && t('login.enterOTP', { defaultValue: 'Enter the OTP sent to your mobile' })}
-                                    {step === 'register' && t('login.completeRegistration', { defaultValue: 'Complete your registration' })}
-                                </CardDescription>
-                            </div>
-                        </div>
+                <Card className="leaf mt-8 border-0 animate-fade-in">
+                    <div className="px-6 pt-5">
+                        <CardTitle className="flex items-center gap-2 text-[1.5rem] font-bold">
+                            {step === 'phone' ? (
+                                <>
+                                    <Phone className="h-5 w-5 text-primary" aria-hidden="true" />
+                                    {t('login.mobileLogin', { defaultValue: 'Mobile Login' })}
+                                </>
+                            ) : step === 'otp' ? (
+                                <>
+                                    <MessageSquare className="h-5 w-5 text-primary" aria-hidden="true" />
+                                    {t('login.enterOTPField', { defaultValue: 'Enter OTP' })}
+                                </>
+                            ) : (
+                                <>
+                                    <User className="h-5 w-5 text-primary" aria-hidden="true" />
+                                    {t('login.completeRegistration', { defaultValue: 'Complete Registration' })}
+                                </>
+                            )}
+                        </CardTitle>
+                        <CardDescription className="mt-1 text-[1rem]">
+                            {step === 'phone' && t('login.enterPhone', { defaultValue: 'Enter your mobile number to get started' })}
+                            {step === 'otp' && t('login.enterOTP', { defaultValue: 'Enter the OTP sent to your mobile' })}
+                            {step === 'register' && t('login.completeRegistration', { defaultValue: 'Complete your registration' })}
+                        </CardDescription>
                     </div>
 
                     <CardContent className="p-6 space-y-6">
@@ -305,7 +278,7 @@ const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
                                     </Label>
                                     <div className="flex gap-3">
                                         <Select value={countryCode} onValueChange={setCountryCode}>
-                                            <SelectTrigger className="w-[150px] shrink-0 h-12 bg-gradient-to-br from-primary/5 to-accent/5 border-2 border-primary/20 hover:border-primary/40 transition-all shadow-sm">
+                                            <SelectTrigger className="w-[6.5rem] shrink-0 h-12 border-input">
                                                 <SelectValue>
                                                     <div className="flex items-center gap-2">
                                                         <span className="text-base font-semibold">{selectedCountry.dialCode}</span>
@@ -338,7 +311,7 @@ const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
                                                     const digits = e.target.value.replace(/\D/g, '');
                                                     setPhone(digits);
                                                 }}
-                                                className="pl-12 h-12 text-base border-2 border-input/50 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all shadow-sm bg-gradient-to-br from-background to-muted/30"
+                                                className="pl-12 h-12 text-base "
                                             />
                                         </div>
                                     </div>
@@ -354,7 +327,7 @@ const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
                                 <Button
                                     onClick={handleSendOTP}
                                     disabled={isLoading || !phone}
-                                    className="w-full h-12 text-base font-semibold bg-gradient-to-r from-primary via-secondary to-accent hover:opacity-90 transition-all shadow-[var(--shadow-medical)] hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="w-full h-12 text-base font-semibold h-12"
                                     size="lg"
                                 >
                                     {isLoading ? (
@@ -401,7 +374,7 @@ const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
                         {step === 'otp' && (
                             <div className="space-y-6 animate-fade-in">
                                 <div className="text-center space-y-2">
-                                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 mb-4 animate-pulse">
+                                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-secondary-soft mb-4">
                                         <MessageSquare className="w-8 h-8 text-primary" />
                                     </div>
                                     <p className="text-sm text-muted-foreground">
@@ -422,7 +395,7 @@ const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
                                             placeholder="000000"
                                             value={otp}
                                             onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                                            className="pl-12 pr-4 h-14 text-center text-2xl font-bold tracking-[0.5em] border-2 border-input/50 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all shadow-sm bg-gradient-to-br from-background to-muted/30"
+                                            className="pl-12 pr-4 h-14 text-center text-2xl font-bold tracking-[0.5em] "
                                             maxLength={6}
                                             autoFocus
                                         />
@@ -453,7 +426,7 @@ const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
                                     <Button
                                         onClick={handleVerifyOTP}
                                         disabled={isLoading || otp.length !== 6}
-                                        className="flex-1 h-12 bg-gradient-to-r from-primary via-secondary to-accent hover:opacity-90 transition-all shadow-[var(--shadow-medical)] hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+                                        className="flex-1 h-12 h-12"
                                         size="lg"
                                     >
                                         {isLoading ? (
@@ -508,7 +481,7 @@ const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
                                                 placeholder={t('login.fullNamePlaceholder', { defaultValue: 'Enter your full name' })}
                                                 value={name}
                                                 onChange={(e) => setName(e.target.value)}
-                                                className="pl-12 h-12 text-base border-2 border-input/50 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all shadow-sm bg-gradient-to-br from-background to-muted/30"
+                                                className="pl-12 h-12 text-base "
                                                 autoFocus
                                             />
                                         </div>
@@ -526,7 +499,7 @@ const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
                                                 type="date"
                                                 value={dateOfBirth}
                                                 onChange={(e) => setDateOfBirth(e.target.value)}
-                                                className="pl-12 h-12 text-base border-2 border-input/50 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all shadow-sm bg-gradient-to-br from-background to-muted/30"
+                                                className="pl-12 h-12 text-base "
                                             />
                                         </div>
                                     </div>
@@ -542,7 +515,7 @@ const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
                                                 id="gender"
                                                 value={gender}
                                                 onChange={(e) => setGender(e.target.value)}
-                                                className="w-full h-12 pl-12 pr-4 border-2 border-input/50 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all shadow-sm bg-gradient-to-br from-background to-muted/30 rounded-md text-base"
+                                                className="w-full h-12 pl-12 pr-4 "
                                             >
                                                 <option value="">{t('login.selectGender', { defaultValue: 'Select Gender' })}</option>
                                                 <option value="male">{t('login.male', { defaultValue: 'Male' })}</option>
@@ -566,7 +539,7 @@ const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
                                     <Button
                                         onClick={handleRegister}
                                         disabled={isLoading || !name.trim()}
-                                        className="flex-1 h-12 bg-gradient-to-r from-primary via-secondary to-accent hover:opacity-90 transition-all shadow-[var(--shadow-medical)] hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+                                        className="flex-1 h-12 h-12"
                                         size="lg"
                                     >
                                         {isLoading ? (

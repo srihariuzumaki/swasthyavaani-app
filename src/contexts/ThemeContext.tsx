@@ -15,6 +15,13 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     return stored || "light";
   });
 
+  // Restore accessibility modes saved from the Profile screen.
+  useEffect(() => {
+    const root = window.document.documentElement;
+    root.classList.toggle("mode-large-text", localStorage.getItem("pref_large_text") === "true");
+    root.classList.toggle("mode-high-contrast", localStorage.getItem("pref_high_contrast") === "true");
+  }, []);
+
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");

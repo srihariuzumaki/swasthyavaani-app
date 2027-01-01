@@ -657,7 +657,6 @@
   "suggestedMedicines": [],
   "homeRemedies": [],
   "whenToSeeDoctor": [
-   "SEEK IMMEDIATE MEDICAL ATTENTION",
    "Chest pain with shortness of breath",
    "Pain radiating to arm, jaw, or back",
    "Sudden severe chest pain",
@@ -701,6 +700,7 @@
     "name": "ಎದೆ ನೋವು",
     "description": "ಎದೆ ಪ್ರದೇಶದಲ್ಲಿ ಅಸ್ವಸ್ಥತೆ ಅಥವಾ ನೋವು"
    }
-  }
+  },
+  "urgent": true
  }
 ]

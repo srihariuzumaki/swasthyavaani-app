@@ -28,14 +28,14 @@ const DisclaimerModal = ({ open, onAgree }: DisclaimerModalProps) => {
 
   return (
     <Dialog open={open} onOpenChange={() => {}}>
-      <DialogContent className="sm:max-w-md" onInteractOutside={(e) => e.preventDefault()}>
+      <DialogContent onInteractOutside={(e) => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl">
-            <AlertCircle className="w-6 h-6 text-yellow-600" />
+            <AlertCircle className="h-6 w-6 text-primary" aria-hidden="true" />
             Important Disclaimer
           </DialogTitle>
           <DialogDescription className="pt-4">
-            <div className="space-y-3 text-sm">
+            <div className="space-y-3 text-[0.975rem] leading-relaxed text-foreground/85">
               <p>
                 This app is made for <strong>informational purposes only</strong>. 
                 The information provided here should not be used as a substitute for 
@@ -55,16 +55,16 @@ const DisclaimerModal = ({ open, onAgree }: DisclaimerModalProps) => {
             </div>
           </DialogDescription>
         </DialogHeader>
-        <div className="flex items-start space-x-2 py-4">
+        <div className="flex items-start gap-3 rounded-xl bg-muted p-4">
           <Checkbox
             id="agree"
             checked={agreed}
             onCheckedChange={(checked) => setAgreed(checked === true)}
-            className="mt-1"
+            className="mt-0.5 h-5 w-5"
           />
           <label
             htmlFor="agree"
-            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+            className="text-[0.95rem] font-medium leading-snug peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
           >
             I understand and agree to the terms above. I acknowledge that this app is for 
             informational purposes only and I will consult a healthcare professional before 
@@ -75,7 +75,8 @@ const DisclaimerModal = ({ open, onAgree }: DisclaimerModalProps) => {
           <Button
             onClick={handleAgree}
             disabled={!agreed}
-            className="w-full bg-gradient-to-r from-primary to-secondary hover:opacity-90"
+            size="lg"
+            className="w-full"
           >
             I Agree
           </Button>

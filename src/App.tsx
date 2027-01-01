@@ -19,6 +19,7 @@ import Help from "./pages/Help";
 import NotFound from "./pages/NotFound";
 import BottomNav from "./components/BottomNav";
 import DemoBanner from "./components/DemoBanner";
+import DesktopColophon from "./components/DesktopColophon";
 import ProtectedRoute from "./components/ProtectedRoute";
 import MedicineScannerPage from "./pages/MedicineScanner";
 import MedicineDetail from "./pages/MedicineDetail";
@@ -31,6 +32,8 @@ const AppContent = () => {
 
   return (
     <>
+      <DesktopColophon />
+      <div className="app-column">
       <DemoBanner />
       <Routes>
         <Route path="/" element={<Index />} />
@@ -46,6 +49,7 @@ const AppContent = () => {
         <Route path="*" element={<NotFound />} />
       </Routes>
       {showBottomNav && <BottomNav />}
+      </div>
     </>
   );
 };

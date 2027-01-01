@@ -29,7 +29,7 @@ class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-background to-muted">
+        <div className="app-column flex items-center justify-center p-5">
           <Card className="max-w-md w-full p-6">
             <div className="flex flex-col items-center text-center space-y-4">
               <AlertCircle className="w-12 h-12 text-destructive" />

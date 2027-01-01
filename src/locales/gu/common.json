@@ -23,7 +23,9 @@
     "languageChangeError": "ભાષા બદલવામાં નિષ્ફળ",
     "loggedOut": "સફળતાપૂર્વક લોગ આઉટ!",
     "editComingSoon": "સંપાદન ટૂંક સમયમાં આવશે!",
-    "notSet": "સેટ કર્યું નથી"
+    "notSet": "સેટ કર્યું નથી",
+    "listen": "સાંભળો",
+    "stop": "બંધ કરો"
   },
   "home": {
     "greeting": "નમસ્તે, {{name}}!",
@@ -39,7 +41,20 @@
     "symptomChecker": "લક્ષણ તપાસનાર",
     "symptomAnalyzer": "કસ્ટમ લક્ષણ વિશ્લેષક",
     "myMedicines": "મારી દવાઓ",
-    "trackHealth": "આરોગ્ય ટ્રેક કરો"
+    "trackHealth": "આરોગ્ય ટ્રેક કરો",
+    "todayDoses": "આજના ડોઝ",
+    "dosesTaken": "{{total}} માંથી {{taken}} લીધા",
+    "noDosesToday": "આજે કોઈ ડોઝ નક્કી નથી.",
+    "addReminder": "રિમાઇન્ડર ઉમેરો",
+    "allReminders": "બધા રિમાઇન્ડર",
+    "inMinutes": "{{count}} મિનિટમાં",
+    "inHours": "{{count}} કલાકમાં",
+    "scanStrip": "સ્ટ્રીપ સ્કેન કરો",
+    "scanStripDesc": "કૅમેરાથી લેબલ વાંચો",
+    "checkSymptoms": "લક્ષણો તપાસો",
+    "checkSymptomsDesc": "તાવ, ઉધરસ, દુખાવો અને વધુ",
+    "searchByVoice": "બોલીને શોધો",
+    "stopListening": "સાંભળવાનું બંધ કરો"
   },
   "medicine": {
     "details": "દવા વિગતો",
@@ -118,7 +133,9 @@
     "slide4Title": "ડોઝ કદી ચૂકશો નહીં",
     "slide4Desc": "તમારી દવાઓ માટે સ્માર્ટ રીમાઇન્ડર સેટ કરો અને તમારી આરોગ્ય યાત્રા ટ્રેક કરો",
     "slide5Title": "તમારું આરોગ્ય, સુરક્ષિત",
-    "slide5Desc": "તમારો બધો આરોગ્ય ડેટા એનક્રિપ્ટ થયેલો છે અને તમારા ઉપકરણ પર સુરક્ષિત રીતે સંગ્રહિત છે"
+    "slide5Desc": "તમારો બધો આરોગ્ય ડેટા એનક્રિપ્ટ થયેલો છે અને તમારા ઉપકરણ પર સુરક્ષિત રીતે સંગ્રહિત છે",
+    "allReminders": "બધા રિમાઇન્ડર",
+    "allDone": "આજના બધા ડોઝ લેવાઈ ગયા છે."
   },
   "navigation": {
     "home": "હોમ",
@@ -205,5 +222,10 @@
     "mr": "मराठी (Marathi)",
     "gu": "ગુજરાતી (Gujarati)",
     "kn": "ಕನ್ನಡ (Kannada)"
+  },
+  "dose": {
+    "taken": "લીધો",
+    "missed": "ચૂકી ગયા",
+    "take": "લો"
   }
 }

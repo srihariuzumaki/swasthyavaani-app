@@ -2,97 +2,150 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/*
+  Swasthya Vaani: calendar-leaf system.
+  Red and black on leaf paper, marigold for "today / next", leaf green for taken.
+  All colour tokens are HSL triplets.
 */
 
 @layer base {
   :root {
-    --background: 220 20% 98%;
-    --foreground: 230 15% 15%;
+    --background: 42 45% 96%;
+    --foreground: 24 13% 9%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 230 15% 15%;
+    --card: 40 60% 99.5%;
+    --card-foreground: 24 13% 9%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 230 15% 15%;
+    --popover: 40 60% 99.5%;
+    --popover-foreground: 24 13% 9%;
 
-    /* Healthcare Indigo - Primary medical color */
-    --primary: 239 84% 67%;
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 239 75% 82%;
-    --primary-dark: 239 84% 52%;
+    /* Calendar red */
+    --primary: 355 74% 45%;
+    --primary-foreground: 40 60% 99%;
+    --primary-soft: 355 70% 95%;
 
-    /* Healthcare Purple - Care & Empathy */
-    --secondary: 280 70% 65%;
-    --secondary-foreground: 0 0% 100%;
-    --secondary-light: 280 60% 80%;
+    /* Marigold: today, next, attention */
+    --secondary: 44 100% 48%;
+    --secondary-foreground: 24 13% 9%;
+    --secondary-soft: 44 100% 90%;
+    --secondary-ink: 38 100% 34%;
 
-    /* Healthcare Teal - Healing & Wellness */
-    --accent: 174 62% 47%;
-    --accent-foreground: 0 0% 100%;
-    --accent-light: 174 62% 82%;
+    /* Leaf green: taken, safe */
+    --accent: 150 60% 30%;
+    --accent-foreground: 40 60% 99%;
+    --accent-soft: 150 40% 92%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
+    --muted: 40 30% 92%;
+    --muted-foreground: 28 9% 37%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 358 78% 38%;
+    --destructive-foreground: 40 60% 99%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 239 84% 67%;
+    --border: 40 27% 85%;
+    --input: 30 10% 62%;
+    --ring: 355 74% 45%;
 
-    --radius: 1rem;
+    /* Shell: tab bar and dark slabs */
+    --shell: 24 13% 9%;
+    --shell-foreground: 36 18% 74%;
+    --shell-active: 44 100% 52%;
 
-    /* Healthcare gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(239 84% 67%) 0%, hsl(280 70% 65%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(174 62% 47%) 0%, hsl(239 84% 67%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(220 20% 98%) 0%, hsl(220 14% 96%) 100%);
+    /* Desktop wall behind the phone column */
+    --wall: 36 28% 88%;
 
-    /* Shadows */
-    --shadow-medical: 0 4px 20px hsl(239 84% 67% / 0.15);
-    --shadow-card: 0 2px 8px hsl(230 15% 15% / 0.08);
+    --radius: 0.875rem;
 
-    /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-leaf: 0 1px 0 hsl(40 27% 85%), 0 8px 24px -16px hsl(24 30% 20% / 0.25);
+    --shadow-column: 0 0 0 1px hsl(36 20% 78%), 0 30px 80px -30px hsl(24 30% 20% / 0.35);
   }
 
   .dark {
-    --background: 230 20% 12%;
-    --foreground: 220 20% 98%;
+    --background: 24 14% 8%;
+    --foreground: 40 33% 94%;
 
-    --card: 230 18% 16%;
-    --card-foreground: 220 20% 98%;
+    --card: 24 12% 12%;
+    --card-foreground: 40 33% 94%;
 
-    --popover: 230 18% 16%;
-    --popover-foreground: 220 20% 98%;
+    --popover: 24 12% 13%;
+    --popover-foreground: 40 33% 94%;
 
-    --primary: 239 84% 67%;
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 239 75% 82%;
-    --primary-dark: 239 84% 52%;
+    --primary: 356 80% 62%;
+    --primary-foreground: 24 14% 8%;
+    --primary-soft: 356 40% 18%;
 
-    --secondary: 280 70% 65%;
-    --secondary-foreground: 0 0% 100%;
-    --secondary-light: 280 60% 80%;
+    --secondary: 44 100% 55%;
+    --secondary-foreground: 24 14% 8%;
+    --secondary-soft: 44 50% 16%;
+    --secondary-ink: 44 100% 55%;
 
-    --accent: 174 62% 57%;
-    --accent-foreground: 0 0% 100%;
-    --accent-light: 174 62% 72%;
+    --accent: 150 45% 52%;
+    --accent-foreground: 24 14% 8%;
+    --accent-soft: 150 30% 15%;
 
-    --muted: 230 15% 20%;
-    --muted-foreground: 220 15% 65%;
+    --muted: 24 10% 16%;
+    --muted-foreground: 35 12% 68%;
 
-    --destructive: 0 72% 55%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 358 80% 64%;
+    --destructive-foreground: 24 14% 8%;
 
-    --border: 230 15% 24%;
-    --input: 230 15% 24%;
-    --ring: 239 84% 67%;
+    --border: 24 10% 22%;
+    --input: 30 8% 40%;
+    --ring: 356 80% 62%;
 
-    --shadow-medical: 0 4px 20px hsl(239 84% 67% / 0.25);
-    --shadow-card: 0 2px 8px hsl(0 0% 0% / 0.3);
+    --shell: 24 16% 4%;
+    --shell-foreground: 36 10% 62%;
+    --shell-active: 44 100% 55%;
+
+    --wall: 24 12% 5%;
+
+    --shadow-leaf: 0 1px 0 hsl(24 10% 20%), 0 8px 24px -16px hsl(0 0% 0% / 0.6);
+    --shadow-column: 0 0 0 1px hsl(24 10% 16%), 0 30px 80px -30px hsl(0 0% 0% / 0.8);
+  }
+
+  /* High contrast: pure ink on white, deeper red, black borders */
+  .mode-high-contrast {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 355 90% 32%;
+    --primary-soft: 355 80% 94%;
+    --accent: 150 80% 22%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 15%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 0 0% 0%;
+    --shell: 0 0% 0%;
+    --shell-foreground: 0 0% 100%;
+  }
+
+  .dark.mode-high-contrast {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 0%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 50 100% 55%;
+    --primary-foreground: 0 0% 0%;
+    --primary-soft: 50 60% 14%;
+    --accent: 150 90% 55%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 90%;
+    --border: 0 0% 100%;
+    --input: 0 0% 100%;
+    --ring: 50 100% 55%;
+    --shell: 0 0% 0%;
+    --shell-foreground: 0 0% 100%;
+    --shell-active: 50 100% 55%;
+  }
+
+  /* Large text scales every rem-based size at once */
+  html.mode-large-text {
+    font-size: 118.75%;
   }
 }
 
@@ -101,89 +154,189 @@ All colors MUST be HSL.
     border-color: hsl(var(--border));
   }
 
+  html {
+    background-color: hsl(var(--wall));
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    background-color: hsl(var(--background));
+    background-color: hsl(var(--wall));
     color: hsl(var(--foreground));
+    font-feature-settings: "tnum" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--secondary) / 0.55);
+    color: hsl(var(--foreground));
+  }
+
+  input,
+  textarea {
+    caret-color: hsl(var(--primary));
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--input)) transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* The phone-width column the whole app lives in */
+  .app-column {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    min-height: 100dvh;
+    margin-inline: auto;
+    background-color: hsl(var(--background));
+  }
+
+  @media (min-width: 640px) {
+    .app-column {
+      box-shadow: var(--shadow-column);
+    }
+  }
+
+  /* A calendar leaf: white sheet with a red top edge */
+  .leaf {
+    background-color: hsl(var(--card));
+    border-top: 6px solid hsl(var(--primary));
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--shadow-leaf);
+  }
+
+  .sheet {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+  }
+
+  .numeral {
+    font-stretch: 78%;
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .condensed {
+    font-stretch: 84%;
+  }
+
+  .label-caps {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Printed state marks for doses */
+  .mark-taken,
+  .mark-next,
+  .mark-upcoming,
+  .mark-missed {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+  }
+
+  .mark-taken {
+    background: hsl(var(--accent));
+  }
+
+  .mark-next {
+    border: 3px solid hsl(var(--secondary-ink));
+  }
+
+  .mark-upcoming {
+    border: 2.5px solid hsl(var(--foreground));
+  }
+
+  .mark-missed {
+    height: 3px;
+    border-radius: 2px;
+    background: hsl(var(--primary));
+  }
+
+  .tap {
+    min-height: 44px;
+    min-width: 44px;
   }
 }
 
 @layer utilities {
-  .hover-scale {
-    transition-property: transform;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 200ms;
-  }
-
-  .hover-scale:hover {
-    transform: scale(1.05);
+  .pb-nav {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }
 
-/* Logo Loader Animations */
-@keyframes scale-pulse {
+@keyframes leaf-turn {
+  from {
+    transform: perspective(900px) rotateX(-8deg) translateY(-6px);
+    transform-origin: top center;
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
 
+.animate-leaf {
+  animation: leaf-turn 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes voice-ring {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 14px hsl(var(--primary) / 0);
+  }
+}
+
+.animate-voice {
+  animation: voice-ring 1.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-leaf,
+  .animate-voice,
+  .animate-fade-in,
+  .animate-scale-in {
+    animation: none !important;
+  }
+}
+
+/* Logo loader animation (kept for the loader component) */
+@keyframes scale-pulse {
   0%,
   100% {
     transform: scale(1);
     opacity: 1;
   }
-
   50% {
     transform: scale(1.05);
     opacity: 0.95;
   }
-}
-
-@keyframes gradient-shift {
-
-  0%,
-  100% {
-    stop-color: #3B82F6;
-  }
-
-  50% {
-    stop-color: #10B981;
-  }
-}
-
-/* Accessibility Modes */
-.mode-large-text {
-  font-size: 1.15rem;
-}
-
-.mode-large-text h1 {
-  font-size: 1.875rem;
-}
-
-.mode-large-text h2 {
-  font-size: 1.5rem;
-}
-
-.mode-large-text h3 {
-  font-size: 1.25rem;
-}
-
-.mode-large-text p {
-  font-size: 1rem;
-}
-
-.mode-high-contrast {
-  --background: 0 0% 100%;
-  --foreground: 0 0% 0%;
-  --card: 0 0% 100%;
-  --card-foreground: 0 0% 0%;
-  --primary: 240 100% 25%;
-  --border: 0 0% 0%;
-  --ring: 240 100% 25%;
-}
-
-.dark .mode-high-contrast {
-  --background: 0 0% 0%;
-  --foreground: 0 0% 100%;
-  --card: 0 0% 0%;
-  --card-foreground: 0 0% 100%;
-  --primary: 60 100% 50%;
-  /* High contrast yellow or bright cyan */
-  --border: 0 0% 100%;
-  --ring: 60 100% 50%;
 }

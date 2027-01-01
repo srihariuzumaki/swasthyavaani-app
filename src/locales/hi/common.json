@@ -23,7 +23,9 @@
     "languageChangeError": "भाषा बदलने में विफल",
     "loggedOut": "सफलतापूर्वक लॉग आउट हो गए!",
     "editComingSoon": "संपादन जल्द ही आ रहा है!",
-    "notSet": "सेट नहीं किया गया"
+    "notSet": "सेट नहीं किया गया",
+    "listen": "सुनें",
+    "stop": "रोकें"
   },
   "home": {
     "greeting": "नमस्ते, {{name}}!",
@@ -39,7 +41,20 @@
     "symptomChecker": "लक्षण जांचकर्ता",
     "symptomAnalyzer": "कस्टम लक्षण विश्लेषक",
     "myMedicines": "मेरी दवाएं",
-    "trackHealth": "स्वास्थ्य ट्रैक करें"
+    "trackHealth": "स्वास्थ्य ट्रैक करें",
+    "todayDoses": "आज की खुराक",
+    "dosesTaken": "{{total}} में से {{taken}} ली गईं",
+    "noDosesToday": "आज कोई खुराक तय नहीं है।",
+    "addReminder": "रिमाइंडर जोड़ें",
+    "allReminders": "सभी रिमाइंडर",
+    "inMinutes": "{{count}} मिनट में",
+    "inHours": "{{count}} घंटे में",
+    "scanStrip": "पत्ता स्कैन करें",
+    "scanStripDesc": "कैमरे से लेबल पढ़ें",
+    "checkSymptoms": "लक्षण जाँचें",
+    "checkSymptomsDesc": "बुखार, खाँसी, दर्द और अन्य",
+    "searchByVoice": "बोलकर खोजें",
+    "stopListening": "सुनना बंद करें"
   },
   "medicine": {
     "details": "दवा विवरण",
@@ -123,7 +138,9 @@
     "monthly": "मासिक",
     "notificationTitle": "आपकी दवा का समय: {{medicineName}}",
     "notificationBody": "{{dosage}} लें {{instruction}}",
-    "ttsMessage": "आपकी दवा {{medicineName}} लेने का समय हो गया है। {{dosage}} {{instruction}}"
+    "ttsMessage": "आपकी दवा {{medicineName}} लेने का समय हो गया है। {{dosage}} {{instruction}}",
+    "allReminders": "सभी रिमाइंडर",
+    "allDone": "आज की सभी खुराक ली जा चुकी हैं।"
   },
   "onboarding": {
     "slide1Title": "AI असिस्टेंट से बात करें",
@@ -222,5 +239,10 @@
     "mr": "मराठी (Marathi)",
     "gu": "ગુજરાતી (Gujarati)",
     "kn": "ಕನ್ನಡ (Kannada)"
+  },
+  "dose": {
+    "taken": "ली गई",
+    "missed": "छूट गई",
+    "take": "लें"
   }
 }

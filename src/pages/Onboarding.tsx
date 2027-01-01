@@ -11,31 +11,26 @@ const slides = [
     icon: Mic,
     title: "Talk to AI Assistant",
     description: "Speak naturally in your language. Get instant answers about medicines, symptoms, and health advice powered by AI",
-    gradient: "from-primary to-secondary"
   },
   {
     icon: Pill,
     title: "Find Your Medicines",
     description: "Search medicines by name, scan prescriptions, or use voice input in your preferred language",
-    gradient: "from-secondary to-accent"
   },
   {
     icon: Activity,
     title: "Check Symptoms",
     description: "Get instant medicine suggestions based on your symptoms with AI-powered recommendations",
-    gradient: "from-accent to-primary"
   },
   {
     icon: Bell,
     title: "Never Miss a Dose",
     description: "Set smart reminders for your medications and track your health journey",
-    gradient: "from-primary to-accent"
   },
   {
     icon: Shield,
     title: "Your Health, Secured",
     description: "All your health data is encrypted and stored securely on your device",
-    gradient: "from-accent to-secondary"
   }
 ];
 
@@ -121,19 +116,19 @@ const Onboarding = () => {
   // Show login component
   if (showLogin) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background to-muted flex items-center justify-center p-4">
+      <div>
         <MobileOTPLogin onSuccess={handleLoginSuccess} />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-muted flex flex-col">
+    <div className="flex min-h-[calc(100dvh-2.5rem)] flex-col">
       {/* Header with logo */}
       <div className="flex justify-between items-center p-4">
         <div className="flex items-center gap-2">
           <AppLogo size="sm" />
-          <span className="text-lg font-semibold text-foreground">Swasthya Vaani</span>
+          <span className="text-lg font-bold text-foreground">Swasthya Vaani</span>
         </div>
         <Button variant="ghost" onClick={handleSkip} className="text-muted-foreground">
           Skip
@@ -149,13 +144,13 @@ const Onboarding = () => {
         onTouchEnd={handleTouchEnd}
       >
         <div 
-          className={`mb-12 rounded-full bg-gradient-to-br ${slide.gradient} p-8 shadow-[var(--shadow-medical)] transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}
+          className={`mb-10 grid h-36 w-36 place-items-center rounded-[2rem] bg-primary text-primary-foreground transition-all duration-300 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}
         >
-          <Icon className="w-20 h-20 text-white" strokeWidth={1.5} />
+          <Icon className="h-16 w-16" strokeWidth={1.6} aria-hidden="true" />
         </div>
 
         <h1 
-          className={`text-3xl font-bold text-center mb-4 transition-all duration-300 ${isTransitioning ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'}`}
+          className={`condensed text-[2.25rem] font-extrabold leading-tight text-center mb-3 transition-all duration-300 ${isTransitioning ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'}`}
         >
           {slide.title}
         </h1>
@@ -181,7 +176,7 @@ const Onboarding = () => {
         </div>
 
         {/* Swipe hint */}
-        <div className="mt-8 flex items-center gap-2 text-xs text-muted-foreground opacity-50">
+        <div className="mt-8 flex items-center gap-2 text-[0.875rem] text-muted-foreground">
           {currentSlide > 0 && (
             <>
               <ChevronLeft className="w-4 h-4" />
@@ -202,7 +197,7 @@ const Onboarding = () => {
         <Button
           onClick={handleNext}
           size="lg"
-          className="w-full bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-opacity shadow-[var(--shadow-medical)]"
+          className="w-full"
         >
           {currentSlide === slides.length - 1 ? "Get Started" : "Next"}
           <ChevronRight className="ml-2 w-5 h-5" />

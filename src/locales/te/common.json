@@ -23,7 +23,9 @@
     "languageChangeError": "భాషను మార్చలేకపోయింది",
     "loggedOut": "విజయవంతంగా లాగ్ అవుట్ చేయబడింది!",
     "editComingSoon": "సవరణ త్వరలో రాబోతోంది!",
-    "notSet": "సెట్ చేయబడలేదు"
+    "notSet": "సెట్ చేయబడలేదు",
+    "listen": "వినండి",
+    "stop": "ఆపండి"
   },
   "home": {
     "greeting": "నమస్కారం, {{name}}!",
@@ -39,7 +41,20 @@
     "symptomChecker": "అరక్షిత లక్షణ తనిఖీ",
     "symptomAnalyzer": "కస్టమ్ లక్షణ విశ్లేషకుడు",
     "myMedicines": "నా మందులు",
-    "trackHealth": "ఆరోగ్యాన్ని ట్రాక్ చేయండి"
+    "trackHealth": "ఆరోగ్యాన్ని ట్రాక్ చేయండి",
+    "todayDoses": "ఈరోజు మోతాదులు",
+    "dosesTaken": "{{total}} లో {{taken}} తీసుకున్నారు",
+    "noDosesToday": "ఈరోజు మోతాదులు ఏవీ లేవు.",
+    "addReminder": "రిమైండర్ జోడించండి",
+    "allReminders": "అన్ని రిమైండర్లు",
+    "inMinutes": "{{count}} నిమిషాల్లో",
+    "inHours": "{{count}} గంటల్లో",
+    "scanStrip": "స్ట్రిప్ స్కాన్ చేయండి",
+    "scanStripDesc": "కెమెరాతో లేబుల్ చదవండి",
+    "checkSymptoms": "లక్షణాలు తనిఖీ చేయండి",
+    "checkSymptomsDesc": "జ్వరం, దగ్గు, నొప్పి మరియు మరిన్ని",
+    "searchByVoice": "మాట్లాడి వెతకండి",
+    "stopListening": "వినడం ఆపండి"
   },
   "medicine": {
     "details": "మందు వివరాలు",
@@ -123,7 +138,9 @@
     "monthly": "నెలవారీ",
     "notificationTitle": "మీ మందు సమయం: {{medicineName}}",
     "notificationBody": "{{dosage}} తీసుకోండి {{instruction}}",
-    "ttsMessage": "మీ మందు {{medicineName}} తీసుకునే సమయం ఆసన్నమైంది. {{dosage}} {{instruction}}"
+    "ttsMessage": "మీ మందు {{medicineName}} తీసుకునే సమయం ఆసన్నమైంది. {{dosage}} {{instruction}}",
+    "allReminders": "అన్ని రిమైండర్లు",
+    "allDone": "ఈరోజు మోతాదులన్నీ తీసుకున్నారు."
   },
   "onboarding": {
     "slide1Title": "AI అసిస్టెంట్ తో మాట్లాడండి",
@@ -222,5 +239,10 @@
     "mr": "मराठी (Marathi)",
     "gu": "ગુજરાતી (Gujarati)",
     "kn": "ಕನ್ನಡ (Kannada)"
+  },
+  "dose": {
+    "taken": "తీసుకున్నారు",
+    "missed": "తప్పింది",
+    "take": "తీసుకోండి"
   }
 }

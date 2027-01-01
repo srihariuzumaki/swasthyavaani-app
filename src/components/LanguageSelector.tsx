@@ -7,8 +7,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Check, Globe } from "lucide-react";
 import { toast } from "sonner";
 
@@ -49,38 +47,39 @@ const LanguageSelector = ({ open, onOpenChange }: LanguageSelectorProps) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Globe className="w-5 h-5" />
+            <Globe className="h-5 w-5 text-primary" aria-hidden="true" />
             {t("profile.changeLanguage", { defaultValue: "Change Language" })}
           </DialogTitle>
         </DialogHeader>
-        <ScrollArea className="max-h-[400px]">
-          <div className="space-y-1">
-            {supportedLanguages.map((lang) => (
-              <Button
-                key={lang.code}
-                variant={language === lang.code ? "secondary" : "ghost"}
-                className="w-full justify-between"
-                onClick={() => handleLanguageChange(lang.code)}
-                disabled={isChanging}
-              >
-                <div className="flex flex-col items-start">
-                  <span className="font-medium">{lang.nativeName}</span>
-                  <span className="text-xs text-muted-foreground">{lang.name}</span>
-                </div>
-                {language === lang.code && (
-                  <Check className="w-5 h-5 text-primary" />
-                )}
-              </Button>
-            ))}
-          </div>
-        </ScrollArea>
+        <ul className="grid grid-cols-2 gap-2">
+          {supportedLanguages.map((lang) => {
+            const active = language === lang.code;
+            return (
+              <li key={lang.code}>
+                <button
+                  type="button"
+                  lang={lang.code}
+                  aria-pressed={active}
+                  onClick={() => handleLanguageChange(lang.code)}
+                  disabled={isChanging}
+                  className={`relative flex w-full flex-col items-start rounded-xl border-[1.5px] px-4 py-3 text-left transition-colors disabled:opacity-50 ${
+                    active ? "border-primary bg-primary-soft" : "border-border bg-card hover:border-foreground/60"
+                  }`}
+                >
+                  <span className="text-[1.3rem] font-bold leading-tight">{lang.nativeName}</span>
+                  <span className="text-[0.85rem] text-muted-foreground">{lang.name}</span>
+                  {active && <Check className="absolute right-3 top-3 h-5 w-5 text-primary" aria-hidden="true" />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </DialogContent>
     </Dialog>
   );
 };
 
 export default LanguageSelector;
-

@@ -19,21 +19,23 @@ const LANGUAGE_CODE_MAP = {
   kn: 'kn-IN',
 };
 
+// Sarvam's recommended bulbul:v3 voices per language (docs.sarvam.ai, Bulbul v3 best practices).
 const DEFAULT_TTS_SPEAKERS = {
-  'en-IN': 'anushka',
-  'hi-IN': 'manisha',
-  'bn-IN': 'vidya',
-  'ta-IN': 'arya',
-  'te-IN': 'abhilash',
-  'kn-IN': 'karun',
-  'ml-IN': 'hitesh',
-  'mr-IN': 'manisha',
-  'gu-IN': 'vidya',
-  'pa-IN': 'abhilash',
-  'od-IN': 'arya',
+  'en-IN': 'ishita',
+  'hi-IN': 'priya',
+  'bn-IN': 'roopa',
+  'ta-IN': 'ishita',
+  'te-IN': 'neha',
+  'kn-IN': 'neha',
+  'ml-IN': 'pooja',
+  'mr-IN': 'priya',
+  'gu-IN': 'priya',
+  'pa-IN': 'roopa',
+  'od-IN': 'ritu',
 };
 
-const SPEAKERS = new Set(['anushka', 'manisha', 'vidya', 'arya', 'abhilash', 'karun', 'hitesh']);
+// bulbul:v3 speaker names; anything else falls back to the language default.
+const SPEAKERS = new Set(['shubh', 'aditya', 'ritu', 'priya', 'neha', 'rahul', 'pooja', 'rohan', 'simran', 'kavya', 'amit', 'dev', 'ishita', 'shreya', 'ratan', 'manan', 'sumit', 'roopa', 'kabir', 'aayan', 'ashutosh', 'advait', 'anand', 'tanya', 'tarun', 'sunny', 'mani', 'gokul', 'vijay', 'shruti', 'suhani', 'mohit', 'kavitha', 'rehan', 'soham', 'rupali']);
 
 export async function speechToText({ audio, language = 'en-IN', format } = {}) {
   if (typeof audio !== 'string' || !audio) {
@@ -55,13 +57,16 @@ export async function speechToText({ audio, language = 'en-IN', format } = {}) {
     const fileName = `audio.${inputFormat.replace(/[^a-z0-9]/gi, '') || 'aac'}`;
 
     const formData = new FormData();
-    formData.append('model', 'saarika:v2.5');
+    // saarika:v2.5 is deprecated; saaras:v4 in transcribe mode replaces it.
+    formData.append('model', 'saaras:v4');
+    formData.append('mode', 'transcribe');
     formData.append('language_code', normalizedLanguage);
     formData.append('file', Buffer.from(audio, 'base64'), { filename: fileName, contentType });
     const formBuffer = formData.getBuffer();
 
     const response = await fetch('https://api.sarvam.ai/speech-to-text', {
       method: 'POST',
+      signal: AbortSignal.timeout(20000),
       headers: {
         'api-subscription-key': apiKey,
         ...formData.getHeaders(),
@@ -102,13 +107,15 @@ export async function textToSpeech({ text, language = 'en-IN', speaker } = {}) {
   try {
     const response = await fetch('https://api.sarvam.ai/text-to-speech', {
       method: 'POST',
+      signal: AbortSignal.timeout(20000),
       headers: { 'api-subscription-key': apiKey, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         // Cap request size to protect the API quota
-        text: text.slice(0, 1500),
-        model: 'bulbul:v2',
+        text: text.slice(0, 2500), // REST limit for bulbul:v3
+        model: 'bulbul:v3', // bulbul:v2 was retired
+        pace: 0.95,
         target_language_code: normalizedLanguage,
-        speaker: SPEAKERS.has(speaker) ? speaker : DEFAULT_TTS_SPEAKERS[normalizedLanguage] || 'anushka',
+        speaker: SPEAKERS.has(speaker) ? speaker : DEFAULT_TTS_SPEAKERS[normalizedLanguage] || 'ishita',
         audio_format: 'mp3',
       }),
     });

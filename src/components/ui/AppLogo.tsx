@@ -1,4 +1,3 @@
-import * as React from "react";
 import { cn } from "@/lib/utils";
 
 interface AppLogoProps {
@@ -7,42 +6,25 @@ interface AppLogoProps {
 }
 
 const sizeMap = {
-  sm: "w-8 h-8",
-  md: "w-12 h-12",
-  lg: "w-16 h-16",
-  xl: "w-24 h-24",
+  sm: "w-8 h-8 text-[0.95rem] rounded-lg",
+  md: "w-12 h-12 text-[1.4rem] rounded-xl",
+  lg: "w-16 h-16 text-[1.85rem] rounded-2xl",
+  xl: "w-24 h-24 text-[2.8rem] rounded-[1.6rem]",
 };
 
+/** The स्व monogram set on a calendar-red tile. */
 export function AppLogo({ size = "md", className }: AppLogoProps) {
-  // Generate unique gradient ID to avoid conflicts if multiple logos are used
-  const gradientId = React.useId();
-  
   return (
-    <svg
-      className={cn(sizeMap[size], className)}
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+    <span
+      aria-hidden="true"
+      className={cn(
+        "inline-grid shrink-0 place-items-center bg-primary font-bold leading-none text-primary-foreground",
+        sizeMap[size],
+        className,
+      )}
+      style={{ fontFamily: '"Anek Devanagari", sans-serif' }}
     >
-      <rect width="32" height="32" rx="8" fill={`url(#app-logo-gradient-${gradientId})`} />
-      <text
-        x="16"
-        y="22"
-        fontFamily="serif"
-        fontSize="18"
-        fontWeight="bold"
-        textAnchor="middle"
-        fill="white"
-      >
-        स्व
-      </text>
-      <defs>
-        <linearGradient id={`app-logo-gradient-${gradientId}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#3B82F6" stopOpacity="1" />
-          <stop offset="100%" stopColor="#10B981" stopOpacity="1" />
-        </linearGradient>
-      </defs>
-    </svg>
+      <span className="translate-y-[0.06em]">स्व</span>
+    </span>
   );
 }
-

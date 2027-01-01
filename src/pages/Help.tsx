@@ -1,20 +1,12 @@
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { 
-  HelpCircle, 
-  Phone, 
-  Mail, 
-  MessageCircle, 
-  ChevronDown,
-  Headphones
-} from "lucide-react";
+import { Phone, Mail, MessageCircle, Headphones } from "lucide-react";
+import PageHeader from "@/components/layout/PageHeader";
+import { AppLogo } from "@/components/ui/AppLogo";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { toast } from "sonner";
 
 const faqs = [
   {
@@ -31,7 +23,7 @@ const faqs = [
   },
   {
     question: "Is my health data secure?",
-    answer: "Yes, all your health data is encrypted and stored securely on your device. We prioritize your privacy and security."
+    answer: "Your reminders, profile and search history are stored on this device. Medicine lookups and voice requests are sent to the lookup service only to get an answer."
   },
   {
     question: "Which languages are supported?",
@@ -39,110 +31,61 @@ const faqs = [
   },
 ];
 
+const contacts = [
+  { icon: Phone, label: "Call us" },
+  { icon: Mail, label: "Email" },
+  { icon: MessageCircle, label: "Live chat" },
+  { icon: Headphones, label: "Voice-guided help" },
+];
+
 const Help = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-muted pb-20">
-      {/* Header */}
-      <div className="bg-gradient-to-br from-secondary via-accent to-primary p-6 pt-8 rounded-b-3xl shadow-[var(--shadow-medical)]">
-        <h1 className="text-2xl font-bold text-white mb-2">Help & Support</h1>
-        <p className="text-white/90">We're here to help you</p>
-      </div>
+    <main className="pb-nav">
+      <PageHeader title="Help & Support" subtitle="We're here to help you" />
 
-      <div className="px-4 mt-6 space-y-6">
-        {/* Quick Contact */}
-        <div className="grid grid-cols-2 gap-3">
-          <Card 
-            className="p-4 flex flex-col items-center gap-2 cursor-pointer hover:shadow-[var(--shadow-card)] transition-shadow hover-scale"
-            onClick={() => toast.info("Calling support...")}
-          >
-            <div className="p-3 rounded-full bg-gradient-to-br from-primary to-secondary">
-              <Phone className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-sm font-medium">Call Us</span>
-          </Card>
-
-          <Card 
-            className="p-4 flex flex-col items-center gap-2 cursor-pointer hover:shadow-[var(--shadow-card)] transition-shadow hover-scale"
-            onClick={() => toast.info("Opening email...")}
-          >
-            <div className="p-3 rounded-full bg-gradient-to-br from-accent to-primary">
-              <Mail className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-sm font-medium">Email</span>
-          </Card>
-        </div>
-
-        {/* Voice Help */}
-        <Card className="p-6 bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
-          <div className="flex items-center gap-4">
-            <div className="p-3 rounded-full bg-gradient-to-br from-primary to-accent">
-              <Headphones className="w-6 h-6 text-white" />
-            </div>
-            <div className="flex-1">
-              <h3 className="font-semibold mb-1">Voice-Guided Help</h3>
-              <p className="text-sm text-muted-foreground">Get instant help in your language</p>
-            </div>
-            <Button 
-              className="bg-gradient-to-r from-primary to-accent"
-              onClick={() => toast.info("Voice help coming soon!")}
-            >
-              Start
-            </Button>
-          </div>
-        </Card>
-
-        {/* FAQs */}
-        <Card className="p-4">
-          <h2 className="font-semibold mb-4 flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-primary" />
-            Frequently Asked Questions
+      <div className="space-y-9 px-5 pt-6">
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading" className="text-[1.25rem] font-bold">
+            Frequently asked questions
           </h2>
-          
-          <Accordion type="single" collapsible className="w-full">
+          <Accordion type="single" collapsible className="mt-1 w-full">
             {faqs.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`}>
-                <AccordionTrigger className="text-left">
+                <AccordionTrigger className="min-h-14 py-3 text-left text-[1.0625rem] font-semibold hover:no-underline">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  {faq.answer}
-                </AccordionContent>
+                <AccordionContent className="text-[1rem] leading-relaxed text-muted-foreground">{faq.answer}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-        </Card>
+        </section>
 
-        {/* Chat Support */}
-        <Card className="p-6">
-          <div className="text-center">
-            <div className="inline-flex p-4 rounded-full bg-gradient-to-br from-secondary to-accent mb-4">
-              <MessageCircle className="w-8 h-8 text-white" />
-            </div>
-            <h3 className="font-semibold mb-2">Live Chat Support</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Chat with our support team for immediate assistance
-            </p>
-            <Button 
-              className="w-full bg-gradient-to-r from-secondary to-accent"
-              onClick={() => toast.info("Chat support coming soon!")}
-            >
-              Start Chat
-            </Button>
-          </div>
-        </Card>
+        <section aria-labelledby="contact-heading">
+          <h2 id="contact-heading" className="text-[1.25rem] font-bold">
+            Contact support
+          </h2>
+          <p className="mt-1 text-[0.95rem] text-muted-foreground">Support channels are not connected in this demo.</p>
+          <ul className="sheet mt-3 overflow-hidden">
+            {contacts.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex min-h-14 items-center gap-4 border-b px-4 py-3 text-muted-foreground last:border-b-0">
+                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span className="flex-1 text-[1.0625rem] font-semibold">{label}</span>
+                <span className="text-[0.85rem]">Not available</span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        {/* App Info */}
-        <Card className="p-4">
-          <div className="text-center space-y-2">
-            <p className="text-sm text-muted-foreground">Swasthya Vaani</p>
-            <p className="text-xs text-muted-foreground">Version 1.0.0</p>
-            <p className="text-xs text-muted-foreground">
-              Your trusted healthcare companion
-            </p>
-          </div>
-        </Card>
+        <footer className="flex items-center gap-3 border-t border-border pt-6 text-muted-foreground">
+          <AppLogo size="sm" />
+          <p className="text-[0.9rem] leading-snug">
+            <span className="font-semibold text-foreground">Swasthya Vaani</span> · Version 1.0.0
+            <br />
+            Your trusted healthcare companion
+          </p>
+        </footer>
       </div>
-    </div>
+    </main>
   );
 };
 
