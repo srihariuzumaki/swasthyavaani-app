@@ -10,6 +10,14 @@ const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 const GEMINI_TIMEOUT_MS = 20000;
 
+/** One retry after a short pause when Gemini is overloaded or rate limited. */
+async function fetchGemini(url, options) {
+  const res = await fetch(url, options);
+  if (res.status !== 503 && res.status !== 429 && res.status !== 500) return res;
+  await new Promise((r) => setTimeout(r, 1200));
+  return fetch(url, { ...options, signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS) });
+}
+
 // Valid category enum values - must match Medicine model
 const VALID_CATEGORIES = [
   'analgesic', 'antipyretic', 'anti-inflammatory', 'antibiotic', 'antihistamine',
@@ -317,7 +325,7 @@ const fetchFromGemini = async (medicineName) => {
 }
 Important: Give specific information about this medicine. Return ONLY valid JSON, no other text.`;
 
-    const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+    const response = await fetchGemini(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
       method: 'POST',
       signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
       headers: {
@@ -534,7 +542,7 @@ export const fetchMedicineTranslation = async (medicineName, language) => {
     }
     Important: Return ONLY valid JSON. Ensure the content is natural and accurate in ${targetLanguage}.`;
 
-    const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+    const response = await fetchGemini(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
       method: 'POST',
       signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
       headers: { 'Content-Type': 'application/json' },

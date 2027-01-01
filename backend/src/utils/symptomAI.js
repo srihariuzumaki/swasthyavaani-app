@@ -4,6 +4,14 @@ const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 const GEMINI_TIMEOUT_MS = 20000;
 
+/** One retry after a short pause when Gemini is overloaded or rate limited. */
+async function fetchGemini(url, options) {
+  const res = await fetch(url, options);
+  if (res.status !== 503 && res.status !== 429 && res.status !== 500) return res;
+  await new Promise((r) => setTimeout(r, 1200));
+  return fetch(url, { ...options, signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS) });
+}
+
 const getGeminiApiKey = () => process.env.GEMINI_API_KEY;
 
 /**
@@ -45,7 +53,7 @@ Return format: ["translation 1", "translation 2", ...]
 
 IMPORTANT: Return ONLY the JSON array, no markdown formatting, no explanations.`;
 
-        const response = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
+        const response = await fetchGemini(`${GEMINI_API_URL}?key=${apiKey}`, {
             method: 'POST',
             signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
             headers: {
@@ -151,7 +159,7 @@ IMPORTANT:
 6. Be conservative and safe with medical advice
 7. Return ONLY valid JSON, no markdown formatting`;
 
-        const response = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
+        const response = await fetchGemini(`${GEMINI_API_URL}?key=${apiKey}`, {
             method: 'POST',
             signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
             headers: {
