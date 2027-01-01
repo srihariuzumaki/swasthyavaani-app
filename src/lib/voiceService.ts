@@ -3,6 +3,10 @@
 
 import { Capacitor } from "@capacitor/core";
 import { VoiceRecorder } from "capacitor-voice-recorder";
+import { WEB_DEMO, WEB_API_BASE } from "@/demo/mode";
+
+const apiBase = () =>
+  WEB_DEMO ? WEB_API_BASE : import.meta.env.VITE_API_URL || 'https://swasthyavaani-app.vercel.app/api';
 
 interface VoiceConfig {
   language: string;
@@ -30,6 +34,52 @@ class VoiceService {
   private currentAudioUrl: string | null = null;
   private audioResolve: (() => void) | null = null;
   private browserSpeechResolver: (() => void) | null = null;
+  // Browser speech recognition that runs alongside the recording, used when
+  // the server can't transcribe (Sarvam not configured or unreachable).
+  private recognition: any = null;
+  private recognitionTranscript = "";
+  private recognitionDone: Promise<void> | null = null;
+
+  private startBrowserRecognition() {
+    const Recognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!Recognition) return;
+    try {
+      const lang = localStorage.getItem('app_language') || 'en';
+      const recognition = new Recognition();
+      recognition.lang = LANGUAGE_MAP[lang] || 'en-IN';
+      recognition.continuous = true;
+      recognition.interimResults = false;
+      this.recognitionTranscript = "";
+      recognition.onresult = (event: any) => {
+        let text = "";
+        for (let i = 0; i < event.results.length; i++) {
+          if (event.results[i].isFinal) text += event.results[i][0].transcript;
+        }
+        this.recognitionTranscript = text.trim();
+      };
+      this.recognitionDone = new Promise((resolve) => {
+        recognition.onend = () => resolve();
+        recognition.onerror = () => resolve();
+      });
+      recognition.start();
+      this.recognition = recognition;
+    } catch (error) {
+      console.warn('Browser speech recognition unavailable:', error);
+      this.recognition = null;
+    }
+  }
+
+  private async stopBrowserRecognition() {
+    if (!this.recognition) return;
+    try {
+      this.recognition.stop();
+    } catch {
+      /* already stopped */
+    }
+    // Final results arrive shortly after stop(); don't wait forever.
+    await Promise.race([this.recognitionDone, new Promise((r) => setTimeout(r, 2000))]);
+    this.recognition = null;
+  }
 
   // Convert audio blob to base64
   private async audioToBase64(audioBlob: Blob): Promise<string> {
@@ -106,9 +156,10 @@ class VoiceService {
       }
 
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      this.mediaRecorder = new MediaRecorder(stream, {
-        mimeType: 'audio/webm;codecs=opus'
-      });
+      // Safari/iOS can't record WebM, so use the first format the browser supports.
+      const mimeType = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4']
+        .find((type) => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(type));
+      this.mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
       this.audioChunks = [];
 
       this.mediaRecorder.ondataavailable = (event) => {
@@ -119,6 +170,7 @@ class VoiceService {
 
       this.mediaRecorder.start();
       this.isRecording = true;
+      if (WEB_DEMO) this.startBrowserRecognition();
     } catch (error) {
       console.error('Error starting recording:', error);
       throw new Error('Could not access microphone');
@@ -152,7 +204,8 @@ class VoiceService {
       }
 
       this.mediaRecorder.onstop = async () => {
-        const audioBlob = new Blob(this.audioChunks, { type: 'audio/webm' });
+        await this.stopBrowserRecognition();
+        const audioBlob = new Blob(this.audioChunks, { type: this.mediaRecorder?.mimeType || 'audio/webm' });
         this.audioChunks = [];
         this.isRecording = false;
         
@@ -176,8 +229,7 @@ class VoiceService {
       const mimeType = audioBlob.type || 'audio/aac';
       const format = mimeType.split('/')[1] || 'aac';
 
-      const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://swasthyavaani-app.vercel.app/api';
-      const response = await fetch(`${API_BASE_URL}/voice/speech-to-text`, {
+      const response = await fetch(`${apiBase()}/voice/speech-to-text`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -190,13 +242,16 @@ class VoiceService {
       });
 
       if (!response.ok) {
+        if (WEB_DEMO && this.recognitionTranscript) return this.recognitionTranscript;
         throw new Error('Failed to convert speech to text');
       }
 
       const data = await response.json();
+      if (WEB_DEMO && (data.fallback || !data.text)) return this.recognitionTranscript;
       return data.text || '';
     } catch (error) {
       console.error('Error in speech to text:', error);
+      if (WEB_DEMO && this.recognitionTranscript) return this.recognitionTranscript;
       throw error;
     }
   }
@@ -205,8 +260,6 @@ class VoiceService {
   async textToSpeech(text: string, language: string, speaker?: string): Promise<void> {
     try {
       const sarvamLang = LANGUAGE_MAP[language] || LANGUAGE_MAP['en'];
-      const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://swasthyavaani-app.vercel.app/api';
-      
       const payload: Record<string, string> = {
         text,
         language: sarvamLang,
@@ -216,7 +269,7 @@ class VoiceService {
         payload.speaker = speaker;
       }
 
-      const response = await fetch(`${API_BASE_URL}/voice/text-to-speech`, {
+      const response = await fetch(`${apiBase()}/voice/text-to-speech`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

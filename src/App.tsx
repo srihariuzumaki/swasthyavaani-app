@@ -18,6 +18,7 @@ import Profile from "./pages/Profile";
 import Help from "./pages/Help";
 import NotFound from "./pages/NotFound";
 import BottomNav from "./components/BottomNav";
+import DemoBanner from "./components/DemoBanner";
 import ProtectedRoute from "./components/ProtectedRoute";
 import MedicineScannerPage from "./pages/MedicineScanner";
 import MedicineDetail from "./pages/MedicineDetail";
@@ -30,6 +31,7 @@ const AppContent = () => {
 
   return (
     <>
+      <DemoBanner />
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/onboarding" element={<Onboarding />} />

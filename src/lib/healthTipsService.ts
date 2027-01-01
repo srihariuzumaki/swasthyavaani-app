@@ -1,4 +1,4 @@
-import { LocalNotifications } from '@capacitor/local-notifications';
+import { LocalNotifications } from '@/platform/localNotifications';
 
 const HEALTH_TIPS = [
     "💧 Drink at least 8 glasses of water daily to stay hydrated!",

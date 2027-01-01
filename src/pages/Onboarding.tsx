@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { AppLogo } from "@/components/ui/AppLogo";
 import { ChevronRight, ChevronLeft, Pill, Activity, Bell, Shield, Mic } from "lucide-react";
@@ -114,8 +114,8 @@ const Onboarding = () => {
   // If user is already authenticated, redirect to home
   if (isAuthenticated) {
     localStorage.setItem("hasSeenOnboarding", "true");
-    navigate("/home");
-    return null;
+    // navigate() during render is ignored by React Router and left a blank page.
+    return <Navigate to="/home" replace />;
   }
 
   // Show login component

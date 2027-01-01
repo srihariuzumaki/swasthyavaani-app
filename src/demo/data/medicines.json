@@ -1,0 +1,197 @@
+[
+ {
+  "_id": "000000000000000000000a11",
+  "isActive": true,
+  "name": "Paracetamol",
+  "genericName": "Acetaminophen",
+  "category": "analgesic",
+  "description": "Pain reliever and fever reducer",
+  "indications": [
+   "headache",
+   "fever",
+   "body pain",
+   "toothache"
+  ],
+  "dosage": {
+   "adult": {
+    "min": "500mg",
+    "max": "1000mg",
+    "unit": "mg",
+    "frequency": "every 4-6 hours"
+   },
+   "pediatric": {
+    "min": "10-15mg/kg",
+    "max": "15mg/kg",
+    "unit": "mg",
+    "frequency": "every 4-6 hours"
+   }
+  },
+  "sideEffects": [
+   "nausea",
+   "stomach upset",
+   "liver damage (with overdose)"
+  ],
+  "contraindications": [
+   "liver disease",
+   "alcoholism"
+  ],
+  "warnings": [
+   "Do not exceed 4000mg per day",
+   "Consult doctor if fever persists"
+  ],
+  "storageInstructions": "Store at room temperature, away from moisture",
+  "isPrescriptionRequired": false,
+  "searchKeywords": [
+   "pain",
+   "fever",
+   "headache",
+   "acetaminophen"
+  ]
+ },
+ {
+  "_id": "000000000000000000000a12",
+  "isActive": true,
+  "name": "Ibuprofen",
+  "genericName": "Ibuprofen",
+  "category": "anti-inflammatory",
+  "description": "Non-steroidal anti-inflammatory drug (NSAID)",
+  "indications": [
+   "pain",
+   "inflammation",
+   "fever",
+   "arthritis"
+  ],
+  "dosage": {
+   "adult": {
+    "min": "200mg",
+    "max": "800mg",
+    "unit": "mg",
+    "frequency": "every 6-8 hours"
+   },
+   "pediatric": {
+    "min": "5-10mg/kg",
+    "max": "10mg/kg",
+    "unit": "mg",
+    "frequency": "every 6-8 hours"
+   }
+  },
+  "sideEffects": [
+   "stomach upset",
+   "heartburn",
+   "dizziness",
+   "stomach bleeding"
+  ],
+  "contraindications": [
+   "stomach ulcers",
+   "heart disease",
+   "kidney disease"
+  ],
+  "warnings": [
+   "Take with food",
+   "Do not use for more than 10 days"
+  ],
+  "storageInstructions": "Store at room temperature",
+  "isPrescriptionRequired": false,
+  "searchKeywords": [
+   "pain",
+   "inflammation",
+   "fever",
+   "arthritis"
+  ]
+ },
+ {
+  "_id": "000000000000000000000a13",
+  "isActive": true,
+  "name": "Cetirizine",
+  "genericName": "Cetirizine",
+  "category": "antihistamine",
+  "description": "Antihistamine for allergy relief",
+  "indications": [
+   "allergies",
+   "hay fever",
+   "hives",
+   "itchy skin"
+  ],
+  "dosage": {
+   "adult": {
+    "min": "10mg",
+    "max": "10mg",
+    "unit": "mg",
+    "frequency": "once daily"
+   },
+   "pediatric": {
+    "min": "5mg",
+    "max": "5mg",
+    "unit": "mg",
+    "frequency": "once daily"
+   }
+  },
+  "sideEffects": [
+   "drowsiness",
+   "dry mouth",
+   "headache"
+  ],
+  "contraindications": [
+   "severe kidney disease"
+  ],
+  "warnings": [
+   "May cause drowsiness",
+   "Avoid alcohol"
+  ],
+  "storageInstructions": "Store at room temperature",
+  "isPrescriptionRequired": false,
+  "searchKeywords": [
+   "allergy",
+   "hay fever",
+   "hives",
+   "antihistamine"
+  ]
+ },
+ {
+  "_id": "000000000000000000000a14",
+  "isActive": true,
+  "name": "Vitamin D3",
+  "genericName": "Cholecalciferol",
+  "category": "vitamin",
+  "description": "Vitamin D supplement for bone health",
+  "indications": [
+   "vitamin D deficiency",
+   "bone health",
+   "immune support"
+  ],
+  "dosage": {
+   "adult": {
+    "min": "1000 IU",
+    "max": "4000 IU",
+    "unit": "IU",
+    "frequency": "once daily"
+   },
+   "pediatric": {
+    "min": "400 IU",
+    "max": "1000 IU",
+    "unit": "IU",
+    "frequency": "once daily"
+   }
+  },
+  "sideEffects": [
+   "nausea",
+   "constipation",
+   "weakness"
+  ],
+  "contraindications": [
+   "high calcium levels",
+   "kidney stones"
+  ],
+  "warnings": [
+   "Take with food for better absorption"
+  ],
+  "storageInstructions": "Store in cool, dry place",
+  "isPrescriptionRequired": false,
+  "searchKeywords": [
+   "vitamin d",
+   "bone health",
+   "immune",
+   "supplement"
+  ]
+ }
+]

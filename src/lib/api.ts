@@ -1,3 +1,6 @@
+import { WEB_DEMO } from '@/demo/mode';
+import { handleDemoRequest, setDemoToken } from '@/demo/backend';
+
 // IMPORTANT: Replace 192.168.X.X with your computer's actual IP address
 // You can find your IP by running 'ipconfig' in Command Prompt and looking for IPv4 Address
 // This is required for mobile devices to connect to your local development server
@@ -73,10 +76,12 @@ class ApiClient {
     constructor(baseURL: string) {
         this.baseURL = baseURL;
         this.token = localStorage.getItem('auth_token');
+        if (WEB_DEMO) setDemoToken(this.token);
     }
 
     setToken(token: string | null) {
         this.token = token;
+        if (WEB_DEMO) setDemoToken(token);
         if (token) {
             localStorage.setItem('auth_token', token);
         } else {
@@ -88,6 +93,11 @@ class ApiClient {
         endpoint: string,
         options: RequestInit = {}
     ): Promise<T> {
+        // Browser build: the backend runs in the page (see src/demo/backend.ts).
+        if (WEB_DEMO) {
+            return handleDemoRequest(endpoint, options) as Promise<T>;
+        }
+
         const url = `${this.baseURL}${endpoint}`;
         const headers: Record<string, string> = {
             'Content-Type': 'application/json',

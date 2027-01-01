@@ -9,6 +9,7 @@ import { AppLogo } from './ui/AppLogo';
 import { Phone, MessageSquare, User, Calendar, Users, Loader2, CheckCircle2, Sparkles, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
+import { WEB_DEMO } from '@/demo/mode';
 
 interface MobileOTPLoginProps {
     onSuccess?: () => void;
@@ -80,7 +81,7 @@ const COUNTRY_CODES: CountryCode[] = [
 
 const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
     const { t } = useTranslation();
-    const { sendOTP, verifyOTP, resendOTP } = useAuth();
+    const { sendOTP, verifyOTP, resendOTP, continueAsGuest } = useAuth();
     const [step, setStep] = useState<'phone' | 'otp' | 'register'>('phone');
     const [countryCode, setCountryCode] = useState<string>('+91');
     const [phone, setPhone] = useState('');
@@ -368,6 +369,32 @@ const MobileOTPLogin: React.FC<MobileOTPLoginProps> = ({ onSuccess }) => {
                                         </>
                                     )}
                                 </Button>
+
+                                {WEB_DEMO && (
+                                    <div className="space-y-3">
+                                        <p className="text-xs text-center text-muted-foreground">
+                                            Browser demo: no real SMS is sent. The code appears on screen.
+                                        </p>
+                                        <div className="flex items-center gap-3">
+                                            <div className="h-px flex-1 bg-border" />
+                                            <span className="text-xs text-muted-foreground">or</span>
+                                            <div className="h-px flex-1 bg-border" />
+                                        </div>
+                                        <Button
+                                            type="button"
+                                            variant="outline"
+                                            onClick={() => {
+                                                continueAsGuest();
+                                                onSuccess?.();
+                                            }}
+                                            className="w-full h-12 text-base font-semibold border-2"
+                                            size="lg"
+                                        >
+                                            <User className="w-5 h-5 mr-2" />
+                                            Continue as guest
+                                        </Button>
+                                    </div>
+                                )}
                             </div>
                         )}
 

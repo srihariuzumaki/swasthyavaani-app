@@ -1,4 +1,4 @@
-import { LocalNotifications } from '@capacitor/local-notifications';
+import { LocalNotifications } from '@/platform/localNotifications';
 import { toast } from "sonner";
 
 export const notificationService = {
