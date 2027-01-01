@@ -131,7 +131,7 @@ const AddReminderDialog = ({ open, onOpenChange, onSuccess }: AddReminderDialogP
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent >
+            <DialogContent aria-describedby={undefined}>
                 <DialogHeader>
                     <DialogTitle>{t("reminders.addNewReminder", { defaultValue: "Add New Reminder" })}</DialogTitle>
                 </DialogHeader>

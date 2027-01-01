@@ -47,7 +47,7 @@ const LanguageSelector = ({ open, onOpenChange }: LanguageSelectorProps) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Globe className="h-5 w-5 text-primary" aria-hidden="true" />
