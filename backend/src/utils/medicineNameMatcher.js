@@ -68,7 +68,7 @@ const PLACEHOLDERS = new Set([
   'tablet', 'tablets', 'tab', 'tabs', 'capsule', 'capsules', 'cap', 'syrup', 'suspension', 'injection',
   'cream', 'ointment', 'gel', 'drops', 'strip', 'pack', 'box', 'label', 'text', 'composition', 'each',
   'ip', 'bp', 'usp', 'mg', 'ml', 'rx', 'schedule', 'schedule h', 'warning', 'dosage', 'directions',
-  'store', 'keep', 'exp', 'mfg', 'mfd', 'batch', 'lot', 'price', 'mrp', 'india', 'made in india',
+  'store', 'keep', 'lic', 'for', 'road', 'labs', 'limited', 'ltd', 'exp', 'mfg', 'mfd', 'batch', 'lot', 'price', 'mrp', 'india', 'made in india',
 ]);
 
 /** Fragments that mark a line as boilerplate rather than a name. */
@@ -206,8 +206,9 @@ export const rankCandidates = (fields = {}, text = '', patternNames = []) => {
     if (corrected && corrected.kind === 'generic' && corrected.score >= 85) push(titleCase(corrected.name), 'generic-text', corrected.score - 10);
   }
 
-  // 5. Whatever the regex extractor guessed.
-  for (const name of patternNames) push(name, 'pattern', 40);
+  // 5. Whatever the regex extractor guessed: only when nothing better was found, since it
+  //    happily picks up street names and pack text ("Road", "FOR 15").
+  if (!out.length) for (const name of patternNames) push(name, 'pattern', 40);
 
   return out;
 };
